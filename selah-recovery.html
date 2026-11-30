@@ -1,143 +1,69 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selah Recovery — Between the Trigger and the Next Decision | Selah Practice</title>
-<meta name="description" content="Selah Recovery: support between the trigger and the next decision. Safety first, shame down, one next step.">
-<link rel="icon" href="selah-icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f7f6f1">
+<title>Selah Recovery — The Space Between</title>
 <style>
-:root{--paper:#faf6ef;--card:#fffdf8;--cream:#f5eee0;--slate:#4a3423;--deep:#2e1f13;--ink:#38302a;--body:#5c554b;--muted:#96887a;--sand:#e7dcc8;--amber:#b07d35;--sage:#77815f;--radius:14px;--shadow:0 10px 30px rgba(74,52,35,.08)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}.wrap-wide{max-width:1080px;margin:0 auto;padding:0 24px}
-a{color:var(--slate)}img{max-width:100%}
-.script{font-family:'La Belle Aurore',cursive;font-weight:400;color:var(--slate)}
-.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:500;text-align:center}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--deep);line-height:1.15}
-h2{font-size:38px;text-align:center;margin-top:14px}
-.lede{max-width:620px;margin:16px auto 0;text-align:center;color:var(--body);font-size:18px;font-weight:300}
-section{padding:72px 0}
-.btn{display:inline-block;padding:14px 30px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--slate)}
-.btn.solid{background:var(--slate);color:#f6f1e8}.btn.ghost{background:transparent;color:var(--slate)}
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
-header img.logo{height:46px;width:auto}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:14.5px;color:var(--slate)}
-nav a.navbtn{border:1.5px solid var(--slate);padding:9px 20px;border-radius:99px;font-weight:500}
-@media(max-width:760px){nav a:not(.navbtn){display:none}}
-.hero{padding:88px 0 64px;text-align:center}
-.hero img.mark{width:min(300px,72%);height:auto;margin:0 auto}
-.hero h1{font-size:46px;margin-top:26px}
-@media(max-width:560px){.hero h1{font-size:36px}}
-.hero h1 em{font-style:italic;color:var(--amber)}
-.hero p.sub{margin:18px auto 0;color:var(--body);font-size:18.5px;font-weight:300;max-width:540px}
-.hero .ctas{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero .tagline{margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--slate)}
-.doors{max-width:680px;margin:0 auto}
-.door{display:flex;gap:26px;align-items:baseline;padding:34px 10px;border-bottom:1px solid var(--sand);text-decoration:none}
-.door:first-child{border-top:1px solid var(--sand)}
-.door .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);min-width:38px}
-.door h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.2}
-.door p{color:var(--body);font-weight:300;margin-top:6px;font-size:16.5px}
-.door .go{margin-left:auto;color:var(--amber);font-size:20px;align-self:center}
-.door:hover h3{color:var(--amber)}
-.numsec{max-width:680px;margin:0 auto;padding:38px 0;border-bottom:1px solid var(--sand)}
-.numsec:last-child{border-bottom:none}
-.numsec .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber)}
-.numsec h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);margin-top:8px;line-height:1.2}
-.numsec p{color:var(--body);font-weight:300;margin-top:10px}
-.numsec p b{color:var(--ink);font-weight:500}
-.numsec blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--slate);margin-top:10px;line-height:1.45}
-.holdon{text-align:center;padding:56px 0 8px}
-.holdon .script{font-size:32px}
-.holdon blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;color:var(--deep);margin-top:12px}
-.holdon .href{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.holdon p{color:var(--body);font-weight:300;margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto}
-.lineage{margin-top:44px;text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:18px}
-.role{margin-top:10px;color:var(--amber);font-size:14px;letter-spacing:2px;text-transform:uppercase;text-align:center}
-.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.chip{border:1px solid #ddd0ba;background:#fffdf9;border-radius:99px;padding:7px 15px;font-size:13px;color:var(--slate)}
-.signature{margin-top:34px;border-top:1px solid #ddd0ba;padding-top:20px;text-align:center}
-.signature .sign-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);line-height:1.1}
-.signature .under{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.contact-box{max-width:560px;margin:40px auto 0;background:var(--card);border:1px solid var(--sand);border-radius:var(--radius);box-shadow:var(--shadow);padding:38px 34px}
-.contact-box form{display:flex;gap:10px;flex-wrap:wrap}
-.contact-box input[type=email]{flex:1;min-width:220px;padding:14px 18px;border:1.5px solid var(--sand);border-radius:99px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
-.contact-box button{padding:14px 28px;border-radius:99px;border:1.5px solid var(--slate);background:var(--slate);color:#f6f1e8;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer}
-.contact-box .done{display:none;text-align:center;color:var(--sage);font-size:16.5px;padding:10px 0}
-.contact-box .alt{margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px}
-footer{background:#211507;color:#c9b99a;padding:64px 0 44px;text-align:center}
-footer img{height:64px;width:auto;margin:0 auto}
-footer .flinks{margin-top:26px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
-footer .flinks a{color:#ece1cb;text-decoration:none;font-size:14.5px}
-footer .disc{max-width:680px;margin:30px auto 0;font-size:13px;line-height:1.7;color:#a08b6d}
-footer .small{margin-top:18px;font-size:13px;color:#8a755a}
-
-.band{background:#2e1f13;padding:72px 0;text-align:center}
-.band .eyebrow{color:#e8c98f}.band h2{color:#f6f1e8}
-.band p{color:#c9b99a;max-width:620px;margin:16px auto 0;font-weight:300;font-size:18px}
-.band a{color:#e8c98f;font-weight:500}
-.more{color:var(--amber);font-weight:500;text-decoration:none}
-.hl{max-width:680px;margin:0 auto;padding:28px 0;border-bottom:1px solid var(--sand)}
-.hl h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:var(--deep);line-height:1.25}
-.hl p{color:var(--body);font-weight:300;margin-top:8px}
-.tag{display:inline-block;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);border:1px solid var(--sand);border-radius:99px;padding:4px 12px;margin-top:10px;background:#fffdf9}
-.aboutgrid{display:grid;grid-template-columns:290px 1fr;gap:44px;align-items:center;max-width:940px;margin:0 auto}
-@media(max-width:760px){.aboutgrid{grid-template-columns:1fr}}
-.photo-ph{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radius);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;box-shadow:var(--shadow)}
-.photo-ph img{width:150px;height:auto}
-.photo-ph span{font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);line-height:1.7}
-.hero-left{text-align:left}.hero-left .eyebrow{text-align:left}.hero-left .role{text-align:left}
-.hero-left p.sub{margin-left:0;margin-right:0;max-width:560px}
+:root{--ink:#24342e;--muted:#59665e;--bg:#f7f6f1;--card:#ffffff;--soft:#eff1e9;--line:#dfe4d9;--accent:#345d4a;--accent2:#dce8dc;--urgent:#743e33;--urgentbg:#fcf4ed;--radius:22px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Arial,sans-serif;line-height:1.58;font-size:16px}button,input,textarea{font:inherit}button{cursor:pointer}a{color:var(--accent);text-underline-offset:3px}.wrap{max-width:780px;margin:auto;padding:0 22px}header{border-bottom:1px solid var(--line)}.nav{min-height:78px;display:flex;align-items:center;justify-content:space-between;gap:14px}.brand{font-family:Georgia,'Times New Roman',serif;font-size:28px;letter-spacing:-1px}.brand span{font-family:ui-sans-serif,sans-serif;font-size:11px;color:var(--muted);margin-left:8px;letter-spacing:2.2px;text-transform:uppercase}.quiet{border:1px solid #c7d1c5;background:transparent;color:var(--ink);border-radius:100px;padding:9px 15px;font-size:13px;font-weight:600}.quiet:hover{background:#edf1e9}.eyebrow{font-size:11px;font-weight:800;letter-spacing:2.4px;text-transform:uppercase;color:var(--accent)}main{padding:54px 0 70px}.main-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:clamp(24px,5vw,50px);box-shadow:0 20px 55px rgba(40,52,42,.045)}.step{font-size:12px;font-weight:700;color:#718074;letter-spacing:1px;text-transform:uppercase}.progress{height:5px;background:#e8ece5;border-radius:10px;margin:14px 0 34px;overflow:hidden}.progress>div{height:100%;background:#63836b;transition:width .2s;border-radius:10px}.title{font-family:Georgia,'Times New Roman',serif;font-size:clamp(31px,5.3vw,48px);line-height:1.14;letter-spacing:-1.3px;margin:10px 0 17px;font-weight:400}.lead{font-size:18px;color:#495850;max-width:620px;line-height:1.7;margin:0 0 25px}.small{font-size:14px;color:var(--muted)}.choices{display:grid;gap:12px;margin:25px 0}.choice{border:1.5px solid var(--line);border-radius:15px;padding:20px 20px;background:#fff;color:var(--ink);text-align:left;display:flex;align-items:center;gap:17px;width:100%;transition:.15s}.choice:hover,.choice:focus-visible{border-color:#668871;background:#f4f7f2;transform:translateY(-1px)}.choice:focus-visible,.primary:focus-visible,.quiet:focus-visible,.secondary:focus-visible{outline:3px solid #93ad92;outline-offset:2px}.glyph{flex:none;width:43px;height:43px;display:grid;place-items:center;background:var(--soft);border-radius:12px;font-size:20px}.choice strong{display:block;font-size:16px;font-weight:650}.choice span.detail{display:block;color:var(--muted);font-size:14px;margin-top:3px;line-height:1.45}.arrow{font-size:20px;margin-left:auto;color:#6b8676}.primary{background:var(--accent);color:white;border:none;border-radius:100px;padding:13px 22px;font-weight:700;min-height:47px}.primary:hover{background:#254938}.secondary{background:var(--soft);border:1px solid var(--line);color:var(--ink);border-radius:100px;padding:13px 20px;font-weight:650;min-height:47px}.button-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:26px}.reflection{border-left:3px solid #8baa92;background:#f6f8f4;border-radius:0 15px 15px 0;padding:23px 26px;margin:27px 0 30px}.reflection p{margin:0 0 15px;font-size:18px;line-height:1.75}.reflection p:last-child{margin-bottom:0}.reflection strong{font-weight:700}.section-heading{font-family:Georgia,serif;font-size:26px;font-weight:400;margin:27px 0 0}.note{border:1px solid var(--line);border-radius:14px;padding:19px 20px;background:#fbfbf9;margin:23px 0}.note b{display:block;margin-bottom:6px}.note p{margin:0}.gentle{font-family:Georgia,serif;font-size:25px;line-height:1.4;margin:24px 0;color:#2f493b}.checkrow{display:flex;gap:12px;align-items:flex-start;background:#f8faf6;border-radius:12px;margin:9px 0;padding:11px 15px}.checkrow input{margin-top:6px;accent-color:var(--accent);width:18px;height:18px}.checkrow span{flex:1}.field label{display:block;font-weight:650;margin-bottom:8px}.field textarea{width:100%;min-height:95px;border:1px solid #bfcabd;border-radius:12px;padding:12px;background:white;resize:vertical;color:var(--ink)}.field textarea:focus{outline:3px solid #b8cbbb;outline-offset:2px}.footer{border-top:1px solid var(--line);padding:28px 0 42px;color:#69776d;font-size:13px}.footgrid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}.links{display:flex;flex-wrap:wrap;gap:14px}.mutedcallout{padding:14px 18px;background:#f3f5f0;border-radius:12px;font-size:13px;color:#586b60}.danger{border:1px solid #dfbdaf;background:var(--urgentbg);color:#4e2e27;border-radius:17px;padding:22px;margin:22px 0}.danger h3{margin:0 0 8px;font-size:23px;font-family:Georgia,serif;font-weight:normal}.danger p{margin:0 0 12px}.danger a{color:#743e33;font-weight:700}.danger .row{display:flex;gap:10px;flex-wrap:wrap}.danger .row a{border:1px solid #c7a295;border-radius:100px;padding:9px 14px;text-decoration:none}.danger .row a:hover{background:#f7e4da}.linkbtn{border:0;padding:0;background:none;color:var(--accent);text-decoration:underline;text-underline-offset:3px;font-size:14px}.micro{font-size:12px;color:#637467}.choices.compact .choice{padding:15px 17px}.fade{animation:fade .2s ease-out}@keyframes fade{from{opacity:.4;transform:translateY(5px)}to{opacity:1;transform:none}}@media(max-width:560px){main{padding:23px 0 44px}.main-card{border-radius:19px;padding:24px 18px}.brand span{display:none}.nav{min-height:65px}.quiet{font-size:12px}.choice{padding:16px 13px}.glyph{width:39px;height:39px}.reflection{padding:19px 16px}.reflection p{font-size:17px}.button-row>*{flex:1}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap-wide header-in">
-    <a href="index.html"><img class="logo" src="selah-logo.svg" alt="Selah Practice"></a>
-    <nav>
-      <a href="selah-about.html">About</a>
-      <a href="selah-practice.html">Practice</a>
-      <a href="selah-journal.html">Blog</a>
-      <a href="selah-resources.html">Library</a>
-      <a href="selah-childrens-book.html">Book</a>
-      <a href="selah-studio-store.html">Studio</a>
-      <a class="navbtn" href="index.html#join">Join the Letter</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero" style="padding-bottom:24px;"><div class="wrap"><div class="eyebrow">Selah Recovery</div><h1>Between the trigger and the <em>next decision.</em></h1><p class="sub">Sometimes the thought is not “I want to get high.” Sometimes it is: “I cannot stand feeling this way anymore.”</p><p class="pull">Having an urge does not mean you failed.</p><p class="tagline">Being met is our part. The healing is God’s.</p></div></div>
-<section style="padding-top:8px;"><div class="wrap"><div class="card"><h3>Safety first</h3><p>If someone may be overdosing, call <a href="tel:911">911</a> now and give naloxone if you have it. If withdrawal feels dangerous, or you may act on thoughts of suicide, call <a href="tel:911">911</a> or call/text <a href="tel:988">988</a>. Selah does not monitor this page.</p><p>Manitoba Addictions Helpline: <a href="tel:18556626605">1-855-662-6605</a>. National Overdose Response Service: <a href="tel:18886886677">1-888-688-6677</a>.</p></div>
-<div class="eyebrow" style="margin-top:44px;">Right now</div><h2>Something happened. Now I want to use.</h2><p class="lede">You do not have to explain everything perfectly. Choose what would help most in this moment.</p>
-<div class="chips" style="justify-content:flex-start;margin-top:24px;"><button class="chip" onclick="showRecovery('trigger')">Help me understand what triggered this</button><button class="chip" onclick="showRecovery('craving')">Help me get through this craving</button><button class="chip" onclick="showRecovery('slip')">I already used, and I’m ashamed</button><button class="chip" onclick="showRecovery('someone')">I need someone with me</button></div>
-<div id="recovery-response" class="card" style="margin-top:24px;"><h3>Your first response</h3><p>You might be reaching for relief, or the craving may have been set off by a familiar cue. We can explore what happened without judging you.</p></div>
-<div class="grid" style="margin-top:36px;"><div class="card"><h3>After the slip</h3><p>Something happened that you wish hadn’t. What happened today does not erase the effort you made to get here. Safety first, then support, then the next step.</p></div><div class="card"><h3>What was it meeting?</h3><p>Relief? Belonging? Numbing? Pleasure? Escape from memory? Preventing withdrawal? Curiosity helps more than shame.</p></div></div>
-<p class="note">Prototype for education and support. Not a validated relapse-prevention intervention, therapy, or medical advice.</p><p style="text-align:center;margin-top:30px;"><a class="btn ghost" href="selah-crisis-checkin.html">Crisis Check-In</a> &nbsp; <a class="btn ghost" href="selah-resources.html">Back to the Library</a></p></div></section>
+<header><div class="wrap nav"><div class="brand" aria-label="Selah Recovery">selah<span>recovery / the space between</span></div><button type="button" class="quiet" id="help-top">I need urgent help</button></div></header>
+<main class="wrap"><div id="app" class="main-card" aria-live="polite"></div></main>
+<footer class="footer"><div class="wrap footgrid"><div><b>Selah Recovery · Prototype v0.1</b><div>Recognition before intervention. No account. No information is saved or transmitted by this prototype.</div><div>Not a crisis service, medical assessment, or replacement for treatment.</div></div><div class="links"><a href="https://988.ca/get-help/help-right-now" target="_blank" rel="noopener noreferrer">Canada 9-8-8</a><a href="tel:18556626605">Manitoba Addictions Helpline</a><a href="https://www.canada.ca/en/health-canada/services/opioids/overdose.html" target="_blank" rel="noopener noreferrer">Overdose guidance</a><a href="https://www.samhsa.gov/find-help/national-helpline" target="_blank" rel="noopener noreferrer">US treatment support</a></div></div></footer>
 <script>
-const recoveryText={
-trigger:'<h3>Let’s name the trigger</h3><p>What changed just before the urge? A feeling, a place, a person, a memory, withdrawal, boredom, shame? Naming it does not make you weak. It gives the moment edges.</p><p><b>Next step:</b> put distance between you and the cue if you can, then tell one safe person what happened.</p>',
-craving:'<h3>Through the next ten minutes</h3><p>You do not have to get rid of the feeling immediately to get through this moment. Let the urge rise, crest, and pass like weather. Cold water, food, movement, breath, or leaving the room can help your body change state.</p><p><b>Next step:</b> delay, change location, and contact support before deciding anything else.</p>',
-slip:'<h3>After the slip</h3><p>Something happened that you wish hadn’t. I can imagine how hard it might be to sit with that right now. What happened today does not erase the effort you made to get here.</p><p><b>Next step:</b> check safety, do not use alone, consider naloxone access, and reconnect with your supports. Shame is not the plan.</p>',
-someone:'<h3>You do not have to be alone in this</h3><p>Call or text one person now. If no one answers, call Manitoba Addictions Helpline at 1-855-662-6605, or 988 if suicide is part of this moment.</p><p><b>Next step:</b> stay near people if you can, and make the next hour safer.</p>'};
-function showRecovery(key){document.getElementById('recovery-response').innerHTML=recoveryText[key];}
+'use strict';
+const app=document.getElementById('app');
+const state={stage:0,moment:null,mode:null,step:null,note:''};
+const moments={
+ urge:{icon:'↝',name:'I feel pulled toward using',detail:'The urge is here and I don’t want to face it alone.',title:'An urge is here. You are still here, too.',reflection:["Something is pulling you toward a familiar kind of relief. Maybe you know the trigger. Maybe it arrived before you could name it.","An urge does not mean you've failed. And you don't have to justify how hard this feels to deserve support.","We can stay with what’s happening without asking you to make a promise about forever."]},
+ after:{icon:'♡',name:'I used, and I feel ashamed',detail:'I need a way back without being judged.',title:'You are more than what happened.',reflection:["Perhaps you’re already replaying everything, thinking about who might be disappointed and what this means for your recovery.","What happened deserves attention, and so does your safety. It doesn't erase your effort or make you undeserving of care.","You don't need a verdict on your whole future tonight. We can find one supportive next step."]},
+ overwhelmed:{icon:'≈',name:'I feel overwhelmed and want relief',detail:'The feelings are too much right now.',title:'It makes sense to want a way out of this feeling.',reflection:["Some moments feel unbearably crowded: too much emotion, too many expectations, not enough room to simply be.","Wanting relief isn't a moral failing. You deserve support before things become unbearable.","You don’t have to turn this into a lesson right now. We can start with what would feel less lonely."]},
+ disconnected:{icon:'☾',name:'I feel alone or unseen',detail:'I needed somebody, and I didn’t feel met.',title:'Being alone in your pain can be its own kind of hurt.',reflection:["Maybe you tried to explain, and what came back was advice. Maybe nobody noticed. Maybe you went quiet because speaking felt too costly.","The absence of the response you needed doesn't make your experience any less real.","You shouldn't have to reach a breaking point to deserve someone being curious about you."]}
+};
+const modes={
+ witnessed:{icon:'♡',name:'Just help me feel understood',detail:'No advice yet. Let there be space.',heading:'You do not have to defend what you feel.',content:["Maybe a part of you is bracing for someone to minimize this, correct you, or rush you into being okay.","We don't need to do that here. Your experience deserves to be heard, even if other people might see parts of it differently.","You can be struggling and still be worthy of tenderness."]},
+ steady:{icon:'◌',name:'Help me find a little steadiness',detail:'A gentle option for my body and attention.',heading:'Nothing has to be fixed in this minute.',content:["If it feels okay, notice what is supporting you right now: the chair, the floor, or a surface beneath your hand.","Your breath doesn't have to change. You can look around and find one ordinary thing that tells you where you are.","If paying attention to your body doesn't feel good, you can skip that and simply read these words. You get to choose."]},
+ craving:{icon:'∿',name:'Help me stay with this urge',detail:'Without shame or an all-or-nothing demand.',heading:'A craving is an experience, not an instruction.',content:["You might notice it rise, fall, or change in intensity. You don't have to fight it or obey it just because it's present.","You could choose to give yourself a short pause, move away from a cue, or sit with someone you trust. A different response remains possible.","If you’ve been abstinent from opioids, reduced tolerance can make returning to use especially dangerous. Your safety matters more than any promise to handle this alone."]},
+ connect:{icon:'↗',name:'Help me reach someone',detail:'I want a real person in this moment.',heading:'You are allowed to ask someone to stay.',content:["You don't need a polished explanation before you contact someone.","You might send: ‘I'm having a hard moment with cravings/feelings, and I don't want to be alone with it. Could you check in with me?’", "A trusted friend, peer, sponsor, clinician, or recovery support may be able to help in a way a screen cannot."]}
+};
+const actions=[
+{id:'person',text:'Reach out to someone I trust'},
+{id:'space',text:'Move to a place where I feel safer'},
+{id:'meeting',text:'Connect with a peer, sponsor, or treatment support'},
+{id:'pause',text:'Take a short pause and check in again'},
+{id:'needs',text:'Notice a basic need: food, water, rest, or comfort'}
+];
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function stepTop(step,heading,sub){return `<div class="step">${step}</div><div class="progress" aria-label="Progress"><div style="width:${[15,32,57,79,100][state.stage]||15}%"></div></div><div class="eyebrow">A moment to be met</div><h1 class="title" id="main-title">${heading}</h1>${sub?`<p class="lead">${sub}</p>`:''}`;}
+function opt(id,name,detail,icon){return `<button class="choice" data-go="${esc(id)}" type="button"><span class="glyph" aria-hidden="true">${icon}</span><span><strong>${esc(name)}</strong><span class="detail">${esc(detail)}</span></span><span class="arrow" aria-hidden="true">›</span></button>`;}
+function back(){return `<div class="button-row"><button type="button" class="linkbtn" data-go="back">← Go back</button><button type="button" class="linkbtn" data-go="reset">Start again</button></div>`;}
+function render(){let html='';
+if(state.stage===0){html=stepTop('01 / Choose your moment','You can come here as you are.','Sometimes the hardest part is what happens before anyone realizes you need support. Let’s begin with what feels closest.')+`<div class="choices">${Object.entries(moments).map(([k,v])=>opt('moment:'+k,v.name,v.detail,v.icon)).join('')}</div><p class="small">You don't have to explain your whole story. There's no diagnosis or score here.</p>`;}
+if(state.stage===1){html=stepTop('02 / Safety comes first','Before we go further','You deserve the right kind of help for this moment. No detailed explanation needed.')+`<div class="choices">${opt('safe','I’m safe enough to continue','I’d like emotional support right now.','✓')}${opt('urgent:medical','There might be a medical emergency','An overdose, serious intoxication, or severe withdrawal may be happening.','!')}${opt('urgent:crisis','I might hurt myself or I don’t feel safe','I need to be with a person or get urgent support.','♡')}</div><div class="mutedcallout">Severe alcohol or benzodiazepine withdrawal can be dangerous. If that might be happening, seek urgent medical care rather than relying on this tool.</div>`+back();}
+if(state.stage===2){const m=moments[state.moment];html=stepTop('03 / Recognition',esc(m.title),'A few words before we talk about what to do.')+`<div class="reflection">${m.reflection.map(p=>`<p>${esc(p)}</p>`).join('')}</div><h2 class="section-heading">What kind of support would feel right?</h2><div class="choices compact">${Object.entries(modes).map(([k,v])=>opt('mode:'+k,v.name,v.detail,v.icon)).join('')}</div>`+back();}
+if(state.stage===3){const v=modes[state.mode];html=stepTop('04 / A little room',''+esc(v.heading),'You can take what helps and leave the rest.')+`<div class="reflection">${v.content.map(p=>`<p>${esc(p)}</p>`).join('')}</div><p class="gentle">You do not have to earn care by reaching a breaking point.</p><div class="button-row"><button class="primary" type="button" data-go="next">Choose one next step</button><button class="secondary" type="button" data-go="back">I'd like a different kind of support</button></div>`;}
+if(state.stage===4){html=stepTop('05 / Your next moment','Only one next step.','You don’t have to solve recovery today. Choose something that feels accessible, not impressive.')+`<div class="choices compact">${actions.map(a=>`<button class="choice" type="button" data-go="action:${a.id}"><span class="glyph" aria-hidden="true">${a.id==='person'?'♡':a.id==='space'?'⌂':a.id==='meeting'?'☼':a.id==='pause'?'◌':'☕'}</span><span><strong>${esc(a.text)}</strong></span><span class="arrow">›</span></button>`).join('')}</div>`+back();}
+if(state.stage===5){const a=actions.find(x=>x.id===state.step);const personText=state.step==='person'||state.step==='meeting';let proposal=personText?'You might send: “I’m having a hard moment and would appreciate some company or a check-in. Are you available?”':state.step==='space'?'If it is safe and possible, you could move away from the current trigger and toward a person or place you trust.':state.step==='pause'?'You could give yourself a brief pause before your next decision. You can come back and choose again.': 'You might notice whether hunger, exhaustion, pain, or isolation is adding to this moment, and respond to one need.';
+html=stepTop('Your moment / Not your whole story','You took a moment to respond differently.','There is no test to pass here, and this does not have to be the end of the conversation.')+`<div class="note"><b>The step you chose</b><p>${esc(a.text)}</p></div><p>${esc(proposal)}</p><div class="field"><label for="personal">An optional note to yourself</label><textarea id="personal" maxlength="800" placeholder="What would you like to remember in the next difficult moment?">${esc(state.note)}</textarea><p class="micro">Your note stays in this browser session and is not saved. You can download it if you want to keep it.</p></div><div class="button-row"><button class="primary" type="button" data-go="download">Save my note as a text file</button><button class="secondary" type="button" data-go="reset">Begin again</button></div><div class="note"><b>Still need a person?</b><p>Consider a trusted support, peer, sponsor, clinician, or crisis service. If you are unsafe or experiencing a medical emergency, use the urgent-help option above.</p></div>`;}
+app.innerHTML=`<div class="fade">${html}</div>`;
+app.querySelectorAll('[data-go]').forEach(el=>el.addEventListener('click',()=>go(el.getAttribute('data-go'))));
+const ta=app.querySelector('#personal');if(ta)ta.addEventListener('input',e=>{state.note=e.target.value});
+window.scrollTo({top:0,behavior:'instant'});
+}
+function go(action){if(action==='reset'){Object.assign(state,{stage:0,moment:null,mode:null,step:null,note:''});render();return;}if(action==='back'){if(state.stage===1)state.stage=0;else if(state.stage===2)state.stage=1;else if(state.stage===3)state.stage=2;else if(state.stage===4)state.stage=3;else if(state.stage===5)state.stage=4;render();return;}
+if(action.startsWith('moment:')){state.moment=action.split(':')[1];state.stage=1;render();return;}
+if(action==='safe'){state.stage=2;render();return;}
+if(action.startsWith('urgent:')){safety(action.split(':')[1]);return;}
+if(action.startsWith('mode:')){state.mode=action.split(':')[1];state.stage=3;render();return;}
+if(action==='next'){state.stage=4;render();return;}
+if(action.startsWith('action:')){state.step=action.split(':')[1];state.stage=5;render();return;}
+if(action==='download'){const a=actions.find(x=>x.id===state.step);const body=`SELAH RECOVERY — MY NEXT MOMENT\n\nWhat brought me here: ${moments[state.moment].name}\nWhat I needed: ${modes[state.mode].name}\nOne next step: ${a.text}\n\nMy note:\n${state.note||'(none)'}\n\nIf I need immediate help in Canada: call 911 for emergencies, or call/text 988 for suicidal thoughts or crisis.\nThis is a non-clinical self-support prompt, not a treatment plan.\n`;const blob=new Blob([body],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='selah-my-next-moment.txt';document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);return;}}
+function safety(type){const medical=type==='medical';app.innerHTML=`<div class="fade"><div class="eyebrow">Selah / You matter right now</div><h1 class="title">${medical?'This may need medical help now.':'You deserve a real person with you.'}</h1><p class="lead">You do not have to handle this alone or prove that things are serious enough.</p><div class="danger"><h3>${medical?'If an overdose or severe withdrawal may be happening':'If you may hurt yourself or cannot stay safe'}</h3><p>${medical?'In Canada, call 911 now. If opioid overdose is suspected, give naloxone if available, and follow emergency dispatcher instructions. Do not leave the person alone. Severe withdrawal from alcohol or benzodiazepines may require urgent medical treatment.':'In Canada, call or text 9-8-8 to speak with a crisis responder. If there is immediate danger, call 911 or go to an emergency department. If possible, move toward someone you trust and tell them you need company.'}</p><div class="row"><a href="tel:911">Call 911</a><a href="tel:988">Call 9-8-8</a><a target="_blank" rel="noopener noreferrer" href="https://988.ca/get-help/help-right-now">Open 9-8-8 website</a></div></div><p class="small">If you are outside Canada, use your local emergency number or crisis service.</p><div class="button-row"><button type="button" class="secondary" id="back-from-help">Go back to Selah</button></div></div>`;document.getElementById('back-from-help').addEventListener('click',render);window.scrollTo(0,0);}
+document.getElementById('help-top').addEventListener('click',()=>safety('crisis'));
+render();
 </script>
-<footer>
-  <div class="wrap-wide">
-    <img src="selah-logo-dark.svg" alt="Selah Practice">
-    <div class="flinks">
-      <a href="selah-about.html">About</a><a href="selah-practice.html">Practice</a><a href="selah-journal.html">Blog / Journal</a><a href="selah-resources.html">Resources</a><a href="selah-childrens-book.html">Book</a><a href="selah-studio-store.html">Studio</a><a href="selah-privacy-policy.html">Privacy</a><a href="https://www.instagram.com/selahpractice_/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <p class="disc">Selah Practice is a practice in formation. Peniel Eshetu is an MSW candidate and health educator — not yet a registered social worker or therapist — and nothing on this site is therapy, counselling, or medical advice. The resources here are educational and supportive. If you are in crisis, call or text 988 (Canada &amp; US) or go to your nearest emergency department.</p>
-    <p class="small">Every crack tells a story. Every repair shines with strength. · Winnipeg, Manitoba · © 2026 Selah Practice</p>
-  </div>
-</footer>
-
 </body>
 </html>
