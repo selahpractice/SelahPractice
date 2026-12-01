@@ -9,62 +9,79 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#1a1410;--deep:#1e1409;--deep2:#2d1f14;--mid:#3a2a18;--parchment:#f6f1e8;--cream:#faf7f1;--warm:#c9b99a;--amber:#b07d35;--rust:#8a3e22;--blush:#c4856a;--sage:#4e6349;--muted:#8a7b68;--border:#ddd3c0;}
+:root{--ink:#1a1410;--deep:#1e1409;--deep2:#2d1f14;--mid:#3a2a18;--parchment:#f6f1e8;--cream:#faf7f1;--warm:#c9b99a;--amber:#b07d35;--amber-dark:#7c531d;--rust:#8a3e22;--blush:#c4856a;--sage:#4e6349;--muted:#6f5f4d;--border:#d8cbb4;--focus:#7c531d;}
 *{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
 body{background:var(--cream);color:var(--mid);font-family:'Cormorant Garamond',serif;-webkit-font-smoothing:antialiased;}
 ::selection{background:var(--amber);color:var(--deep);}
-nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:14px 26px;background:rgba(30,20,9,.88);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,185,154,.14);}
+nav{position:fixed;top:0;left:0;right:0;z-index:900;display:flex;align-items:center;justify-content:space-between;padding:14px 26px;background:rgba(30,20,9,.92);backdrop-filter:blur(10px);border-bottom:1px solid rgba(201,185,154,.14);}
 nav .brand{font-family:'Playfair Display',serif;font-style:italic;font-size:19px;color:var(--parchment);text-decoration:none;}
 nav .links{display:flex;gap:22px;}
-nav .links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--warm);text-decoration:none;}
+nav .links a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:2.5px;text-transform:uppercase;color:var(--warm);text-decoration:none;padding:8px 2px;}
 nav .links a:hover{color:var(--amber);}
 @media(max-width:760px){nav .links{display:none;}}
-.tool{max-width:680px;margin:0 auto;padding:130px 24px 80px;}
-.step{display:none;}
-.step.on{display:block;animation:fadeUp .6s ease;}
-@keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
-.eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:24px;}
-.tool h1{font-family:'Playfair Display',serif;font-weight:300;font-style:italic;font-size:clamp(32px,5.5vw,46px);color:var(--deep);line-height:1.15;margin-bottom:14px;}
-.tool h2{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:27px;color:var(--deep);margin-bottom:12px;}
-.tool h3{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:21px;color:var(--deep);margin:26px 0 8px;}
-.tool p{font-size:19px;line-height:1.75;margin-bottom:16px;}
-.scripture{border-left:3px solid var(--blush);padding:4px 0 4px 20px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.55;color:var(--deep);margin:22px 0;}
-.scripture cite{display:block;margin-top:8px;font-family:'DM Mono',monospace;font-style:normal;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.tool{max-width:780px;margin:0 auto;padding:118px 22px 84px;}
+.eyebrow{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--amber-dark);display:block;margin-bottom:20px;}
+.tool h1{font-family:'Playfair Display',serif;font-weight:300;font-style:italic;font-size:clamp(38px,7vw,56px);color:var(--deep);line-height:1.08;margin-bottom:16px;}
+.tool h2{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:30px;color:var(--deep);line-height:1.2;margin-bottom:10px;}
+.tool h3{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:24px;color:var(--deep);margin:28px 0 10px;}
+.tool p{font-size:20px;line-height:1.68;margin-bottom:16px;}
+.lede{font-size:22px;}
+.scripture{border-left:4px solid var(--blush);padding:6px 0 6px 20px;font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.55;color:var(--deep);margin:24px 0;}
+.scripture cite{display:block;margin-top:8px;font-family:'DM Mono',monospace;font-style:normal;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
 .card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 30px;}
-.card{background:#fff;border:1px solid var(--border);padding:20px;}
-.card b{display:block;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
-.card p{font-size:17.5px;line-height:1.65;margin:0;}
-.callout{background:var(--parchment);border:1px solid var(--border);padding:22px;margin:24px 0;}
-.callout p{font-size:18px;margin-bottom:8px;}
-.safety{font-size:16.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;margin-top:28px;}
-.safety a{color:var(--rust);}
-.chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px;}
-.chip{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;padding:11px 20px;border:1px solid var(--border);background:#fff;color:var(--mid);cursor:pointer;transition:all .25s;}
-.chip:hover{border-color:var(--amber);}
-.chip.sel{background:var(--deep);color:var(--parchment);border-color:var(--deep);}
-.tbtn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:15px 30px;background:var(--deep);color:var(--parchment);border:none;cursor:pointer;}
-.tbtn:hover{background:var(--amber);color:var(--deep);}
-.tbtn.ghost{background:none;border:1px solid var(--border);color:var(--mid);}
-textarea{width:100%;min-height:120px;border:1px solid var(--border);background:#fff;padding:16px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--mid);resize:vertical;}
-.breath-wrap{display:flex;flex-direction:column;align-items:center;padding:26px 0 8px;}
-.breath-circle{width:150px;height:150px;border-radius:50%;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;position:relative;}
+.card{background:#fff;border:1px solid var(--border);padding:20px;border-radius:14px;}
+.card b{display:block;font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--amber-dark);margin-bottom:10px;}
+.card p{font-size:18px;line-height:1.6;margin:0;}
+.callout{background:var(--parchment);border:1px solid var(--border);padding:22px;margin:24px 0;border-radius:14px;}
+.callout p{font-size:19px;margin-bottom:8px;}
+.howto{background:#fff;border:2px solid var(--border);border-radius:18px;padding:22px;margin:28px 0;}
+.howto h2{font-size:26px;margin-bottom:8px;}
+.howto p{font-size:19px;margin-bottom:12px;}
+.jump{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 6px;}
+.jump a{display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border:1px solid var(--border);border-radius:999px;background:var(--cream);color:var(--deep);font-family:'DM Mono',monospace;font-size:11px;letter-spacing:1.5px;text-transform:uppercase;text-decoration:none;}
+.jump a:hover,.jump a:focus-visible{border-color:var(--amber-dark);outline:3px solid rgba(176,125,53,.25);outline-offset:2px;}
+.panel{background:#fff;border:1px solid var(--border);border-radius:18px;padding:26px;margin:22px 0;scroll-margin-top:92px;}
+.step-label{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--amber-dark);display:block;margin-bottom:10px;}
+.helper{font-size:18px;color:var(--muted);margin-bottom:14px;}
+label{display:block;font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--deep);margin:18px 0 8px;}
+textarea{width:100%;min-height:118px;border:2px solid var(--border);border-radius:12px;background:#fff;padding:16px;font-family:'Cormorant Garamond',serif;font-size:20px;line-height:1.5;color:var(--mid);resize:vertical;}
+textarea:focus-visible{outline:3px solid rgba(176,125,53,.35);outline-offset:2px;border-color:var(--amber-dark);}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:18px 0 8px;}
+.chip{min-height:58px;padding:15px 18px;border:2px solid var(--border);border-radius:12px;background:#fff;color:var(--mid);cursor:pointer;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;line-height:1.25;text-align:left;transition:border-color .2s,background .2s,color .2s,box-shadow .2s;}
+.chip:hover{border-color:var(--amber-dark);}
+.chip:focus-visible{outline:3px solid rgba(176,125,53,.4);outline-offset:2px;}
+.chip.sel{background:var(--deep);color:var(--parchment);border-color:var(--amber-dark);box-shadow:inset 0 0 0 2px rgba(246,241,232,.25);}
+.actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px;}
+.tbtn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:14px 24px;border-radius:999px;background:var(--deep);color:var(--parchment);border:2px solid var(--deep);cursor:pointer;font-family:'DM Mono',monospace;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;}
+.tbtn:hover{background:var(--amber-dark);border-color:var(--amber-dark);color:#fff;}
+.tbtn:focus-visible{outline:3px solid rgba(176,125,53,.4);outline-offset:2px;}
+.tbtn.ghost{background:#fff;border-color:var(--border);color:var(--mid);}
+.tbtn.ghost:hover{background:var(--parchment);color:var(--deep);}
+.breath-wrap{display:flex;flex-direction:column;align-items:center;padding:22px 0 6px;}
+.breath-circle{width:132px;height:132px;border-radius:50%;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;position:relative;}
 .breath-circle::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(196,133,106,.35),rgba(176,125,53,.1) 70%,transparent);animation:toolBreath 11s ease-in-out infinite;}
 @keyframes toolBreath{0%,100%{transform:scale(.8);opacity:.5;}45%,55%{transform:scale(1.1);opacity:1;}}
-.breath-word{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:18px;min-height:12px;}
-.progress{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:26px;}
-.summary-box{background:#fff;border:1px solid var(--border);padding:28px;margin:22px 0;}
-.summary-box p{margin-bottom:10px;font-size:18px;}
-.reminder{background:var(--deep);color:var(--parchment);padding:34px 30px;text-align:center;margin-top:28px;}
-.reminder p{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.55;color:var(--parchment);}
-.reminder cite{display:block;margin-top:10px;font-family:'DM Mono',monospace;font-style:normal;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);}
-.source{font-size:16.5px;color:var(--muted);font-style:italic;border-top:1px solid var(--border);padding-top:18px;margin-top:28px;}
+.breath-word{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:16px;min-height:14px;}
+.summary-panel{background:var(--parchment);border:2px solid var(--border);border-radius:18px;padding:26px;margin:26px 0;scroll-margin-top:92px;}
+.summary-count{font-family:'DM Mono',monospace;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--amber-dark);margin-bottom:14px;}
+.summary-box{background:#fff;border:1px solid var(--border);border-radius:14px;padding:22px;}
+.summary-box p{margin-bottom:10px;font-size:19px;}
+.summary-box strong{color:var(--deep);}
+.reminder{background:var(--deep);color:var(--parchment);padding:32px 28px;text-align:center;margin-top:24px;border-radius:18px;}
+.reminder p{font-family:'Playfair Display',serif;font-style:italic;font-size:22px;line-height:1.55;color:var(--parchment);margin:0;}
+.reminder cite{display:block;margin-top:10px;font-family:'DM Mono',monospace;font-style:normal;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);}
+.safety{font-size:17px;color:var(--mid);border-top:1px solid var(--border);padding-top:16px;margin-top:24px;}
+.safety a{color:var(--rust);font-weight:600;}
+.source{font-size:17px;color:var(--muted);font-style:italic;border-top:1px solid var(--border);padding-top:18px;margin-top:24px;}
 footer{background:var(--deep);padding:56px 24px 44px;text-align:center;}
 footer .logo{font-family:'Playfair Display',serif;font-style:italic;font-size:24px;color:var(--parchment);margin-bottom:16px;}
 footer .fl{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bottom:20px;}
-footer .fl a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);text-decoration:none;}
+footer .fl a{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);text-decoration:none;padding:8px 2px;}
 footer .fl a:hover{color:var(--amber);}
-footer .cp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);opacity:.65;}
-@media(max-width:620px){.card-grid{grid-template-columns:1fr;}}
+footer .cp{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--warm);opacity:.8;}
+@media(max-width:620px){.tool{padding:104px 16px 72px;}.panel,.summary-panel,.howto{padding:22px 18px;}.card-grid{grid-template-columns:1fr;}.chips{grid-template-columns:1fr;}.actions .tbtn{flex:1 1 100%;}.jump a{flex:1 1 calc(50% - 10px);justify-content:center;}.tool p{font-size:19px;}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.breath-circle::after{animation:none;}}
 </style>
 </head>
 <body>
@@ -78,10 +95,10 @@ footer .cp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text
   </div>
 </nav>
 
-<div class="tool">
+<main class="tool">
   <span class="eyebrow">Selah Practice · Interactive Tool · Free</span>
   <h1>Not the Voice</h1>
-  <p>For the voice that tries to run the whole room inside you: rehearsing, replaying, fixing, bracing, explaining, withdrawing. This practice does not shame that voice. It asks what it is protecting.</p>
+  <p class="lede">For the voice that tries to run the whole room inside you: rehearsing, replaying, fixing, bracing, explaining, withdrawing. This practice does not shame that voice. It asks what it is protecting.</p>
   <div class="scripture">The less you need to control life to feel safe within yourself, the more fully you can participate in life.<cite>Michael A. Singer</cite></div>
 
   <h3>Control as protection</h3>
@@ -100,66 +117,108 @@ footer .cp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text
     <p>Nothing you write here leaves your browser.</p>
   </div>
 
-  <div class="progress" id="prog">Step 1 of 6 · Notice the voice</div>
+  <section class="howto" aria-labelledby="howto-title">
+    <h2 id="howto-title">How to use this</h2>
+    <p>Everything is on this page. Move down in order, tap what fits, skip any box that feels like too much, and watch the live summary update at the end.</p>
+    <div class="jump" aria-label="Tool sections">
+      <a href="#voice">1 Voice</a>
+      <a href="#protector">2 Protector</a>
+      <a href="#body">3 Body</a>
+      <a href="#fear">4 Fear</a>
+      <a href="#loosen">5 Loosen</a>
+      <a href="#participate">6 Participate</a>
+      <a href="#summary-panel">Summary</a>
+    </div>
+    <div class="actions">
+      <button class="tbtn ghost" type="button" id="resetTop">Reset tool</button>
+      <a class="tbtn" href="#summary-panel">See live summary</a>
+    </div>
+  </section>
 
-  <div class="step on" id="s1">
-    <h2>1 — Notice the voice</h2>
+  <section class="panel" id="voice" aria-labelledby="voice-title">
+    <span class="step-label">Step 1 of 6</span>
+    <h2 id="voice-title">Notice the voice</h2>
     <div class="scripture">Why, my soul, are you downcast? Why so disturbed within me?<cite>Psalm 42:11</cite></div>
     <p>Write the sentence the way it sounds in your head. Do not clean it up yet. The exact words help you hear it as a voice, not as your whole self.</p>
+    <label for="voiceText">Optional: the voice is saying</label>
     <textarea id="voiceText" placeholder="The voice is saying…"></textarea>
-    <p style="margin-top:20px;"><button class="tbtn" onclick="go(2)">I hear it →</button></p>
-  </div>
+    <p class="helper">You can leave this blank and keep going.</p>
+  </section>
 
-  <div class="step" id="s2">
-    <h2>2 — Name the protector move</h2>
+  <section class="panel" id="protector" aria-labelledby="protector-title">
+    <span class="step-label">Step 2 of 6</span>
+    <h2 id="protector-title">Name the protector move</h2>
     <p>What is the protector doing to keep you safe? Choose the closest control move. Naming it turns “this is just me” into “a part of me is trying to protect me.”</p>
-    <div class="chips" id="protectors"></div>
-    <button class="tbtn ghost" onclick="go(1)">← Back</button> <button class="tbtn" onclick="go(3)">Continue →</button>
-  </div>
+    <div class="chips" id="protectors" role="group" aria-label="Protector move choices"></div>
+  </section>
 
-  <div class="step" id="s3">
-    <h2>3 — Find the body signal</h2>
+  <section class="panel" id="body" aria-labelledby="body-title">
+    <span class="step-label">Step 3 of 6</span>
+    <h2 id="body-title">Find the body signal</h2>
     <p>Before you argue with the thought, locate the sensation. The body signal is often the part speaking before words arrive. Choose what is most present.</p>
-    <div class="chips" id="bodySignals"></div>
+    <div class="chips" id="bodySignals" role="group" aria-label="Body signal choices"></div>
     <div class="callout"><p>Try this for twenty seconds: unclench the jaw, drop the shoulders, lengthen the exhale, feel both feet. You are not forcing calm. You are giving the nervous system one signal that this moment may not require the same bracing.</p></div>
-    <button class="tbtn ghost" onclick="go(2)">← Back</button> <button class="tbtn" onclick="go(4)">Continue →</button>
-  </div>
+  </section>
 
-  <div class="step" id="s4">
-    <h2>4 — Ask what it fears</h2>
+  <section class="panel" id="fear" aria-labelledby="fear-title">
+    <span class="step-label">Step 4 of 6</span>
+    <h2 id="fear-title">Ask what it fears</h2>
     <p>Ask the protector, gently: <em>What are you afraid would happen if you loosened?</em> Do not force the younger part open. Just listen for the fear underneath.</p>
-    <div class="chips" id="fears"></div>
+    <div class="chips" id="fears" role="group" aria-label="Fear underneath choices"></div>
+    <label for="fearText">Optional: if I stop controlling this, I fear</label>
     <textarea id="fearText" placeholder="If I stop controlling this, I fear…"></textarea>
-    <p style="margin-top:20px;"><button class="tbtn ghost" onclick="go(3)">← Back</button> <button class="tbtn" onclick="go(5)">Continue →</button></p>
-  </div>
+    <p class="helper">A few honest words are enough. You can also skip this box.</p>
+  </section>
 
-  <div class="step" id="s5">
-    <h2>5 — Loosen from a Self-led place</h2>
+  <section class="panel" id="loosen" aria-labelledby="loosen-title">
+    <span class="step-label">Step 5 of 6</span>
+    <h2 id="loosen-title">Loosen from a Self-led place</h2>
     <div class="scripture">Be still, and know that I am God.<cite>Psalm 46:10</cite></div>
     <p>Now answer the protector without contempt. Thank it for trying to keep you safe. Then let the calmer part of you speak to the younger part: <em>I see why this feels dangerous. I will not abandon you here. We can take one step without gripping the whole outcome.</em></p>
-    <div class="chips" id="loosens"></div>
-    <div class="breath-wrap"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
-    <button class="tbtn ghost" onclick="go(4)">← Back</button> <button class="tbtn" onclick="go(6)">Participate →</button>
-  </div>
+    <div class="chips" id="loosens" role="group" aria-label="Loosening practice choices"></div>
+    <div class="breath-wrap" aria-hidden="true"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
+  </section>
 
-  <div class="step" id="s6">
-    <h2>6 — Choose one participation step</h2>
+  <section class="panel" id="participate" aria-labelledby="participate-title">
+    <span class="step-label">Step 6 of 6</span>
+    <h2 id="participate-title">Choose one participation step</h2>
     <p>Participation is the fruit: not perfect control, not pretending you feel fine. One values-led step while the protector learns it does not have to run everything.</p>
-    <div class="chips" id="returns"></div>
-    <div class="summary-box" id="summary"></div>
+    <div class="chips" id="returns" role="group" aria-label="Participation step choices"></div>
+  </section>
+
+  <section class="summary-panel" id="summary-panel" aria-labelledby="summary-title">
+    <span class="step-label">Live summary</span>
+    <h2 id="summary-title">Your Selah summary</h2>
+    <p class="summary-count" id="summaryCount">0 of 5 choices made</p>
+    <div class="summary-box" id="summary" aria-live="polite"></div>
+    <div class="actions">
+      <button class="tbtn" type="button" id="copySummary">Copy summary</button>
+      <button class="tbtn ghost" type="button" id="resetBottom">Reset tool</button>
+      <a class="tbtn ghost" href="selah-resources.html">Back to Library</a>
+    </div>
     <div class="reminder"><p>You are the one who hears the voice. You are not the voice. And the part underneath is not beyond being met.</p><cite>Selah</cite></div>
     <p class="safety">If the voice is urging harm, do not use this tool alone: go to the <a href="selah-crisis-checkin.html">Crisis Check-In</a>, call or text 988 in Canada or the US, or contact emergency services if there is immediate danger.</p>
     <p class="source">For readers who know <em>The Untethered Soul</em> by Michael A. Singer, this is the witness practice in Selah language: notice the inner voice, meet the protector without obeying it, hear the fear underneath, and return to God in the body you actually live in.</p>
-    <p style="margin-top:26px;"><button class="tbtn ghost" onclick="go(1)">Start again</button> <a class="tbtn" href="selah-resources.html" style="text-decoration:none;">Back to Library</a></p>
-  </div>
-</div>
+  </section>
+</main>
 <script>
 var state={protector:'',body:'',fear:'',loosen:'',ret:''};
+function escapeHtml(s){return s.replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function chipGroup(id,items,key){
   var box=document.getElementById(id);
   items.forEach(function(it){
-    var b=document.createElement('button'); b.className='chip'; b.textContent=it;
-    b.onclick=function(){ Array.prototype.forEach.call(box.children,function(c){c.classList.remove('sel');}); b.classList.add('sel'); state[key]=it; if(key==='ret') render(); };
+    var b=document.createElement('button');
+    b.type='button';
+    b.className='chip';
+    b.textContent=it;
+    b.setAttribute('aria-pressed','false');
+    b.addEventListener('click',function(){
+      var already=b.classList.contains('sel');
+      Array.prototype.forEach.call(box.children,function(c){c.classList.remove('sel');c.setAttribute('aria-pressed','false');});
+      if(already){state[key]='';}
+      else{b.classList.add('sel');b.setAttribute('aria-pressed','true');state[key]=it;}
+      render();
+    });
     box.appendChild(b);
   });
 }
@@ -168,28 +227,50 @@ chipGroup('bodySignals',['Tight jaw','Held breath','Heavy chest','Stomach drop',
 chipGroup('fears',['I will be rejected','I will be misunderstood','I will lose control','I will feel the old pain','I will be too much','I will be left alone','I will fail','I will hope and be hurt'],'fear');
 chipGroup('loosens',['Thank the protector','Soften the jaw and shoulders','Longer exhale','Speak to the younger part','Delay the control move 10 minutes','Name five senses','Pray one honest sentence'],'loosen');
 chipGroup('returns',['Drink water','Step outside','Text one safe person','Eat something','Rest for ten minutes','Send the honest sentence','Do the next tiny task','Stay in the room one minute longer'],'ret');
-var labels=['Notice the voice','Name the protector move','Find the body signal','Ask what it fears','Loosen from a Self-led place','Choose one participation step'];
-function go(n){
-  document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on');});
-  document.getElementById('s'+n).classList.add('on');
-  document.getElementById('prog').textContent='Step '+n+' of 6 · '+labels[n-1];
-  if(n===6) render();
-  window.scrollTo({top:0,behavior:'smooth'});
-}
-function render(){
+function summaryLines(){
   var v=document.getElementById('voiceText').value.trim();
   var f=document.getElementById('fearText').value.trim();
-  var box=document.getElementById('summary');
-  var line1=v?('The voice said: “'+v+'”'):'The voice was loud, even if the words were hard to catch.';
-  var line2=state.protector?('Protector move: '+state.protector+'.'):'Protector move: still being named.';
-  var line3=state.body?('Body signal: '+state.body+'.'):'Body signal: notice where the bracing lives.';
-  var fearLine=f?('Underneath, the fear is: '+f+'.'):(state.fear?('Underneath, the fear is: '+state.fear+'.'):'Underneath, there may be a younger fear asking not to be rushed.');
-  var line4=state.loosen?('Loosening practice: '+state.loosen+'.'):'Loosening practice: thank the protector, then soften one signal in the body.';
-  var line5=state.ret?('Participation step: '+state.ret+'.'):'Choose one participation step above.';
-  box.innerHTML='<p>'+line1+'</p><p>'+line2+'</p><p>'+line3+'</p><p>'+fearLine+'</p><p>'+line4+'</p><p><b>'+line5+'</b></p>';
+  return [
+    ['Voice', v ? '“'+v+'”' : 'The voice was loud, even if the words were hard to catch.'],
+    ['Protector move', state.protector || 'Still being named.'],
+    ['Body signal', state.body || 'Notice where the bracing lives.'],
+    ['Fear underneath', f || state.fear || 'There may be a younger fear asking not to be rushed.'],
+    ['Loosening practice', state.loosen || 'Thank the protector, then soften one signal in the body.'],
+    ['Participation step', state.ret || 'Choose one participation step above.']
+  ];
 }
+function render(){
+  var made=['protector','body','fear','loosen','ret'].filter(function(k){return !!state[k];}).length;
+  document.getElementById('summaryCount').textContent=made+' of 5 choices made';
+  var box=document.getElementById('summary');
+  box.innerHTML=summaryLines().map(function(pair){
+    return '<p><strong>'+escapeHtml(pair[0])+':</strong> '+escapeHtml(pair[1])+'</p>';
+  }).join('');
+}
+function resetTool(){
+  state={protector:'',body:'',fear:'',loosen:'',ret:''};
+  document.getElementById('voiceText').value='';
+  document.getElementById('fearText').value='';
+  document.querySelectorAll('.chip').forEach(function(c){c.classList.remove('sel');c.setAttribute('aria-pressed','false');});
+  render();
+}
+document.getElementById('voiceText').addEventListener('input',render);
+document.getElementById('fearText').addEventListener('input',render);
+document.getElementById('resetTop').addEventListener('click',resetTool);
+document.getElementById('resetBottom').addEventListener('click',resetTool);
+document.getElementById('copySummary').addEventListener('click',function(){
+  var btn=this;
+  var text=summaryLines().map(function(pair){return pair[0]+': '+pair[1];}).join('\n');
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(function(){btn.textContent='Copied';setTimeout(function(){btn.textContent='Copy summary';},1600);});
+  }else{
+    btn.textContent='Copy not available';
+    setTimeout(function(){btn.textContent='Copy summary';},1600);
+  }
+});
+render();
 var bw=document.getElementById('bw'), phases=[['breathe in',5000],['hold, gently',1000],['breathe out',5000]], i=0;
-(function next(){ bw.style.opacity=0; setTimeout(function(){ bw.textContent=phases[i][0]; bw.style.opacity=1; setTimeout(next,phases[i][1]); i=(i+1)%phases.length; },500); })();
+(function next(){ if(!bw) return; bw.style.opacity=0; setTimeout(function(){ bw.textContent=phases[i][0]; bw.style.opacity=1; setTimeout(next,phases[i][1]); i=(i+1)%phases.length; },500); })();
 </script>
 
 <footer>
