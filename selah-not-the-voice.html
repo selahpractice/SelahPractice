@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Not the Voice — A Selah Practice — Selah Practice</title>
-<meta name="description" content="A Selah practice for the inner narrator: notice the voice, name it, loosen its grip, and return to God and the next small step.">
+<meta name="description" content="A Selah practice for the controlling inner voice: meet the protector part, hear the body signal, name the fear underneath, loosen the grip, and return to participation.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
@@ -19,16 +19,25 @@ nav .links{display:flex;gap:22px;}
 nav .links a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2.5px;text-transform:uppercase;color:var(--warm);text-decoration:none;}
 nav .links a:hover{color:var(--amber);}
 @media(max-width:760px){nav .links{display:none;}}
-.tool{max-width:640px;margin:0 auto;padding:130px 24px 80px;}
+.tool{max-width:680px;margin:0 auto;padding:130px 24px 80px;}
 .step{display:none;}
 .step.on{display:block;animation:fadeUp .6s ease;}
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px);}to{opacity:1;transform:none;}}
 .eyebrow{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--amber);display:block;margin-bottom:24px;}
 .tool h1{font-family:'Playfair Display',serif;font-weight:300;font-style:italic;font-size:clamp(32px,5.5vw,46px);color:var(--deep);line-height:1.15;margin-bottom:14px;}
 .tool h2{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:27px;color:var(--deep);margin-bottom:12px;}
+.tool h3{font-family:'Playfair Display',serif;font-weight:400;font-style:italic;font-size:21px;color:var(--deep);margin:26px 0 8px;}
 .tool p{font-size:19px;line-height:1.75;margin-bottom:16px;}
 .scripture{border-left:3px solid var(--blush);padding:4px 0 4px 20px;font-family:'Playfair Display',serif;font-style:italic;font-size:20px;line-height:1.55;color:var(--deep);margin:22px 0;}
 .scripture cite{display:block;margin-top:8px;font-family:'DM Mono',monospace;font-style:normal;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);}
+.card-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0 30px;}
+.card{background:#fff;border:1px solid var(--border);padding:20px;}
+.card b{display:block;font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--amber);margin-bottom:10px;}
+.card p{font-size:17.5px;line-height:1.65;margin:0;}
+.callout{background:var(--parchment);border:1px solid var(--border);padding:22px;margin:24px 0;}
+.callout p{font-size:18px;margin-bottom:8px;}
+.safety{font-size:16.5px;color:var(--muted);border-top:1px solid var(--border);padding-top:16px;margin-top:28px;}
+.safety a{color:var(--rust);}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:20px 0 28px;}
 .chip{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:18px;padding:11px 20px;border:1px solid var(--border);background:#fff;color:var(--mid);cursor:pointer;transition:all .25s;}
 .chip:hover{border-color:var(--amber);}
@@ -36,7 +45,7 @@ nav .links a:hover{color:var(--amber);}
 .tbtn{font-family:'DM Mono',monospace;font-size:10px;letter-spacing:3px;text-transform:uppercase;padding:15px 30px;background:var(--deep);color:var(--parchment);border:none;cursor:pointer;}
 .tbtn:hover{background:var(--amber);color:var(--deep);}
 .tbtn.ghost{background:none;border:1px solid var(--border);color:var(--mid);}
-textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#fff;padding:16px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--mid);resize:vertical;}
+textarea{width:100%;min-height:120px;border:1px solid var(--border);background:#fff;padding:16px;font-family:'Cormorant Garamond',serif;font-size:18px;font-style:italic;color:var(--mid);resize:vertical;}
 .breath-wrap{display:flex;flex-direction:column;align-items:center;padding:26px 0 8px;}
 .breath-circle{width:150px;height:150px;border-radius:50%;border:1px solid var(--warm);display:flex;align-items:center;justify-content:center;position:relative;}
 .breath-circle::after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle,rgba(196,133,106,.35),rgba(176,125,53,.1) 70%,transparent);animation:toolBreath 11s ease-in-out infinite;}
@@ -44,7 +53,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 .breath-word{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:4px;text-transform:uppercase;color:var(--muted);margin-top:18px;min-height:12px;}
 .progress{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--muted);margin-bottom:26px;}
 .summary-box{background:#fff;border:1px solid var(--border);padding:28px;margin:22px 0;}
-.summary-box p{margin-bottom:8px;font-size:18px;}
+.summary-box p{margin-bottom:10px;font-size:18px;}
 .reminder{background:var(--deep);color:var(--parchment);padding:34px 30px;text-align:center;margin-top:28px;}
 .reminder p{font-family:'Playfair Display',serif;font-style:italic;font-size:21px;line-height:1.55;color:var(--parchment);}
 .reminder cite{display:block;margin-top:10px;font-family:'DM Mono',monospace;font-style:normal;font-size:8px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);}
@@ -55,6 +64,7 @@ footer .fl{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin-bo
 footer .fl a{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--warm);text-decoration:none;}
 footer .fl a:hover{color:var(--amber);}
 footer .cp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);opacity:.65;}
+@media(max-width:620px){.card-grid{grid-template-columns:1fr;}}
 </style>
 </head>
 <body>
@@ -71,45 +81,80 @@ footer .cp{font-family:'DM Mono',monospace;font-size:8px;letter-spacing:2px;text
 <div class="tool">
   <span class="eyebrow">Selah Practice · Interactive Tool · Free</span>
   <h1>Not the Voice</h1>
-  <p>For the inner narrator that will not stop talking. You do not have to obey it, argue with it, or become it. Notice it. Name it. Let it pass through a body that is learning to stay.</p>
+  <p>For the voice that tries to run the whole room inside you: rehearsing, replaying, fixing, bracing, explaining, withdrawing. This practice does not shame that voice. It asks what it is protecting.</p>
   <div class="scripture">The less you need to control life to feel safe within yourself, the more fully you can participate in life.<cite>Michael A. Singer</cite></div>
-  <div class="progress" id="prog">Step 1 of 4 · Notice</div>
+
+  <h3>Control as protection</h3>
+  <p>Often the controlling voice is a protector part — a manager part — doing an old job: keep pain from getting close. Underneath it may be a younger part, an exiled part, carrying fear, shame, grief, or the memory of being unmet. Control can feel like safety because the body learned it that way.</p>
+  <p>In PNI language, threat appraisal keeps the nervous system braced. Bracing is not faithlessness. It is stress load in the body: tight jaw, held breath, scanning mind, heavy chest, stomach drop, shoulders up near the ears. The work is not to crush the protector. The work is to help it loosen enough that life can be entered again.</p>
+
+  <div class="card-grid">
+    <div class="card"><b>Protector</b><p>The part that controls, rehearses, fixes, criticizes, or goes numb so the younger part will not feel the old pain again.</p></div>
+    <div class="card"><b>Younger part</b><p>The tender place underneath: afraid of being too much, not enough, left alone, misunderstood, or hurt while hoping.</p></div>
+    <div class="card"><b>Body signal</b><p>Sensation is information. The part may speak first through pressure, heat, tightness, collapse, restlessness, or tears.</p></div>
+    <div class="card"><b>Self-led response</b><p>A calmer, compassionate presence that can thank the protector, stay near the fear, and choose the next faithful step.</p></div>
+  </div>
+
+  <div class="callout">
+    <p><strong>Plain-language defusion:</strong> a thought can be loud without being the whole truth. You can hear, “I have to control this,” and still ask, “What is this part afraid will happen if it loosens?”</p>
+    <p>Nothing you write here leaves your browser.</p>
+  </div>
+
+  <div class="progress" id="prog">Step 1 of 6 · Notice the voice</div>
 
   <div class="step on" id="s1">
-    <h2>1 — Notice</h2>
+    <h2>1 — Notice the voice</h2>
     <div class="scripture">Why, my soul, are you downcast? Why so disturbed within me?<cite>Psalm 42:11</cite></div>
-    <p>What is the voice saying right now? Write the sentence plainly, the way it sounds in your head. Nobody reads this. It never leaves your browser.</p>
+    <p>Write the sentence the way it sounds in your head. Do not clean it up yet. The exact words help you hear it as a voice, not as your whole self.</p>
     <textarea id="voiceText" placeholder="The voice is saying…"></textarea>
     <p style="margin-top:20px;"><button class="tbtn" onclick="go(2)">I hear it →</button></p>
   </div>
 
   <div class="step" id="s2">
-    <h2>2 — Name the voice</h2>
-    <p>A named voice is easier to witness. Which one is closest?</p>
-    <div class="chips" id="voices"></div>
+    <h2>2 — Name the protector move</h2>
+    <p>What is the protector doing to keep you safe? Choose the closest control move. Naming it turns “this is just me” into “a part of me is trying to protect me.”</p>
+    <div class="chips" id="protectors"></div>
     <button class="tbtn ghost" onclick="go(1)">← Back</button> <button class="tbtn" onclick="go(3)">Continue →</button>
   </div>
 
   <div class="step" id="s3">
-    <h2>3 — Loosen</h2>
-    <div class="scripture">Be still, and know that I am God.<cite>Psalm 46:10</cite></div>
-    <p>Do not push the thought away. Let your shoulders drop on the exhale. Say inwardly: <em>I hear you. I am not you. I can let this pass.</em></p>
-    <div class="breath-wrap"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
-    <button class="tbtn ghost" onclick="go(2)">← Back</button> <button class="tbtn" onclick="go(4)">Return →</button>
+    <h2>3 — Find the body signal</h2>
+    <p>Before you argue with the thought, locate the sensation. The body signal is often the part speaking before words arrive. Choose what is most present.</p>
+    <div class="chips" id="bodySignals"></div>
+    <div class="callout"><p>Try this for twenty seconds: unclench the jaw, drop the shoulders, lengthen the exhale, feel both feet. You are not forcing calm. You are giving the nervous system one signal that this moment may not require the same bracing.</p></div>
+    <button class="tbtn ghost" onclick="go(2)">← Back</button> <button class="tbtn" onclick="go(4)">Continue →</button>
   </div>
 
   <div class="step" id="s4">
-    <h2>4 — Return</h2>
-    <p>Choose one small return. Not a new life. One faithful inch.</p>
+    <h2>4 — Ask what it fears</h2>
+    <p>Ask the protector, gently: <em>What are you afraid would happen if you loosened?</em> Do not force the younger part open. Just listen for the fear underneath.</p>
+    <div class="chips" id="fears"></div>
+    <textarea id="fearText" placeholder="If I stop controlling this, I fear…"></textarea>
+    <p style="margin-top:20px;"><button class="tbtn ghost" onclick="go(3)">← Back</button> <button class="tbtn" onclick="go(5)">Continue →</button></p>
+  </div>
+
+  <div class="step" id="s5">
+    <h2>5 — Loosen from a Self-led place</h2>
+    <div class="scripture">Be still, and know that I am God.<cite>Psalm 46:10</cite></div>
+    <p>Now answer the protector without contempt. Thank it for trying to keep you safe. Then let the calmer part of you speak to the younger part: <em>I see why this feels dangerous. I will not abandon you here. We can take one step without gripping the whole outcome.</em></p>
+    <div class="chips" id="loosens"></div>
+    <div class="breath-wrap"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
+    <button class="tbtn ghost" onclick="go(4)">← Back</button> <button class="tbtn" onclick="go(6)">Participate →</button>
+  </div>
+
+  <div class="step" id="s6">
+    <h2>6 — Choose one participation step</h2>
+    <p>Participation is the fruit: not perfect control, not pretending you feel fine. One values-led step while the protector learns it does not have to run everything.</p>
     <div class="chips" id="returns"></div>
     <div class="summary-box" id="summary"></div>
-    <div class="reminder"><p>You are the one who hears the voice. You are not the voice.</p><cite>Selah</cite></div>
-    <p class="source">For readers who know <em>The Untethered Soul</em> by Michael A. Singer, this is the witness practice in Selah language: notice the inner voice, stop mistaking it for yourself, and return to God in the body you actually live in.</p>
+    <div class="reminder"><p>You are the one who hears the voice. You are not the voice. And the part underneath is not beyond being met.</p><cite>Selah</cite></div>
+    <p class="safety">If the voice is urging harm, do not use this tool alone: go to the <a href="selah-crisis-checkin.html">Crisis Check-In</a>, call or text 988 in Canada or the US, or contact emergency services if there is immediate danger.</p>
+    <p class="source">For readers who know <em>The Untethered Soul</em> by Michael A. Singer, this is the witness practice in Selah language: notice the inner voice, meet the protector without obeying it, hear the fear underneath, and return to God in the body you actually live in.</p>
     <p style="margin-top:26px;"><button class="tbtn ghost" onclick="go(1)">Start again</button> <a class="tbtn" href="selah-resources.html" style="text-decoration:none;">Back to Library</a></p>
   </div>
 </div>
 <script>
-var state={voice:'',ret:''};
+var state={protector:'',body:'',fear:'',loosen:'',ret:''};
 function chipGroup(id,items,key){
   var box=document.getElementById(id);
   items.forEach(function(it){
@@ -118,23 +163,30 @@ function chipGroup(id,items,key){
     box.appendChild(b);
   });
 }
-chipGroup('voices',['The critic','The rehearsal','The replay','The fixer','The fear','The shame','The comparison'],'voice');
-chipGroup('returns',['Drink water','Step outside','Pray one sentence','Text one safe person','Eat something','Rest for ten minutes','Do the next tiny task'],'ret');
-var labels=['Notice','Name the voice','Loosen','Return'];
+chipGroup('protectors',['Rehearsing every word','Replaying what happened','Fixing before I feel','Criticizing to stay safe','Bracing for impact','Pleasing to avoid conflict','Withdrawing to stay safe','Going numb'],'protector');
+chipGroup('bodySignals',['Tight jaw','Held breath','Heavy chest','Stomach drop','Shoulders up','Restless body','Tears close','Numb / blank'],'body');
+chipGroup('fears',['I will be rejected','I will be misunderstood','I will lose control','I will feel the old pain','I will be too much','I will be left alone','I will fail','I will hope and be hurt'],'fear');
+chipGroup('loosens',['Thank the protector','Soften the jaw and shoulders','Longer exhale','Speak to the younger part','Delay the control move 10 minutes','Name five senses','Pray one honest sentence'],'loosen');
+chipGroup('returns',['Drink water','Step outside','Text one safe person','Eat something','Rest for ten minutes','Send the honest sentence','Do the next tiny task','Stay in the room one minute longer'],'ret');
+var labels=['Notice the voice','Name the protector move','Find the body signal','Ask what it fears','Loosen from a Self-led place','Choose one participation step'];
 function go(n){
   document.querySelectorAll('.step').forEach(function(s){s.classList.remove('on');});
   document.getElementById('s'+n).classList.add('on');
-  document.getElementById('prog').textContent='Step '+n+' of 4 · '+labels[n-1];
-  if(n===4) render();
+  document.getElementById('prog').textContent='Step '+n+' of 6 · '+labels[n-1];
+  if(n===6) render();
   window.scrollTo({top:0,behavior:'smooth'});
 }
 function render(){
   var v=document.getElementById('voiceText').value.trim();
+  var f=document.getElementById('fearText').value.trim();
   var box=document.getElementById('summary');
   var line1=v?('The voice said: “'+v+'”'):'The voice was loud, even if the words were hard to catch.';
-  var line2=state.voice?('You named it: '+state.voice+'.'):'You paused long enough to notice it.';
-  var line3=state.ret?('Your return: '+state.ret+'.'):'Choose one small return above.';
-  box.innerHTML='<p>'+line1+'</p><p>'+line2+'</p><p><b>'+line3+'</b></p>';
+  var line2=state.protector?('Protector move: '+state.protector+'.'):'Protector move: still being named.';
+  var line3=state.body?('Body signal: '+state.body+'.'):'Body signal: notice where the bracing lives.';
+  var fearLine=f?('Underneath, the fear is: '+f+'.'):(state.fear?('Underneath, the fear is: '+state.fear+'.'):'Underneath, there may be a younger fear asking not to be rushed.');
+  var line4=state.loosen?('Loosening practice: '+state.loosen+'.'):'Loosening practice: thank the protector, then soften one signal in the body.';
+  var line5=state.ret?('Participation step: '+state.ret+'.'):'Choose one participation step above.';
+  box.innerHTML='<p>'+line1+'</p><p>'+line2+'</p><p>'+line3+'</p><p>'+fearLine+'</p><p>'+line4+'</p><p><b>'+line5+'</b></p>';
 }
 var bw=document.getElementById('bw'), phases=[['breathe in',5000],['hold, gently',1000],['breathe out',5000]], i=0;
 (function next(){ bw.style.opacity=0; setTimeout(function(){ bw.textContent=phases[i][0]; bw.style.opacity=1; setTimeout(next,phases[i][1]); i=(i+1)%phases.length; },500); })();
