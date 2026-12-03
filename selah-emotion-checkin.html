@@ -112,8 +112,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
   <div class="progress" id="prog">Step 0 of 5 · Grounding</div>
 
   <div class="step on" id="s0">
-    <div class="scripture">Be still, and know that I am God.<cite>Psalm 46:10</cite></div>
-    <p>The Hebrew word is <em>raphah</em> — let your hands drop. Before we name anything, we arrive. Breathe with the circle: in as it grows, out as it settles. Three rounds is enough.</p>
+    <p>Take a moment to notice where you are. If following the circle feels comfortable, breathe in as it grows and out as it settles. You can also notice your feet on the floor or continue now.</p>
     <div class="breath-wrap"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
     <button class="tbtn" onclick="go(1)">I am here →</button>
   </div>
@@ -127,7 +126,6 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 
   <div class="step" id="s2">
     <h2>Step 2 — The weight of it</h2>
-    <div class="scripture">Cast all your anxiety on him because he cares for you.<cite>1 Peter 5:7</cite></div>
     <p>How heavy is it right now?</p>
     <input type="range" id="intensity" min="1" max="10" value="5">
     <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Intensity: <span id="intVal">5</span> / 10</p>
@@ -145,7 +143,6 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 
   <div class="step" id="s4">
     <h2>Step 4 — Let it speak</h2>
-    <div class="scripture">I pour out my complaint before him; I declare my trouble before him.<cite>Psalm 77:1 (paraphrased in the Selah reading)</cite></div>
     <p>Write it raw. Nobody reads this. It never leaves your browser.</p>
     <textarea id="freewrite" placeholder="If this feeling could talk, it would say…"></textarea>
     <p style="margin-top:20px;">And what do you need most right now?</p>
@@ -159,13 +156,16 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
     <div class="partline" id="partLine"></div>
     <div class="tech"><div class="t-tag" id="techTag"></div><h3 id="techTitle"></h3><ol id="techSteps"></ol></div>
     <div class="needline" id="needLine"></div>
-    <div class="reminder"><p id="reminderText"></p><cite id="reminderCite"></cite></div>
+    <details id="faithReflection">
+      <summary>Optional Christian reflection and music</summary>
+      <div class="reminder"><p id="reminderText"></p><cite id="reminderCite"></cite></div>
     <div class="song">
       <h3>Stay a while — press play</h3>
       <div class="song-sub">A song for this verse, to listen right here</div>
       <div class="vid"><iframe id="songFrame" src="about:blank" title="A song for this verse" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="song-name" id="songName"></p>
-    </div>
+      </div>
+    </details>
     <p style="margin-top:26px;"><button class="tbtn ghost" onclick="go(0)">Start again</button></p>
   </div>
 </div>
@@ -235,7 +235,7 @@ function finish(){
   var line1 = 'You are feeling ' + (state.emotion ? state.emotion.toLowerCase() : 'something unnamed') + ', at about ' + inten + ' out of 10' + (state.duration ? ', and it has been with you: ' + state.duration.toLowerCase() : '') + '.';
   var line2 = state.triggers.length ? 'It seems to be touching: ' + state.triggers.join(', ').toLowerCase() + '.' : 'It arrived without a clear reason. That happens too, and it still counts.';
   var line3 = state.need ? 'What you need most right now: ' + state.need.toLowerCase() + '. That is a legitimate need. Let it be one.' : 'You are not sure what you need yet. Naming the feeling was the first kindness.';
-  var intenNote = inten >= 8 ? 'This is a heavy one — body first: cold water on your face before anything else. Please do not carry it alone today — reach for a person, and if it ever feels unsafe, call or text 988 (Canada & US).' : (inten >= 5 ? 'This is significant, not small. Treat it that way.' : 'This one is quieter. Quiet feelings deserve a seat too.');
+  var intenNote = inten >= 8 ? 'This is a heavy one — you might reach out to someone you trust. If you are thinking about suicide, you can call or text 988 in Canada or the US. If you cannot stay safe, call emergency services.' : (inten >= 5 ? 'This is significant, not small. Treat it that way.' : 'This one is quieter. Quiet feelings deserve a seat too.');
   document.getElementById('summary').innerHTML = '<p>' + line1 + '</p><p>' + line2 + '</p><p>' + line3 + '</p><p><em>' + intenNote + '</em></p>';
   var c = CARE[state.emotion] || CARE['Sad'];
   document.getElementById('partLine').textContent = c.part;
@@ -245,7 +245,15 @@ function finish(){
   document.getElementById('needLine').innerHTML = NEEDLINES[state.need] || '';
   document.getElementById('reminderText').textContent = c.verse;
   document.getElementById('reminderCite').textContent = c.cite;
-  document.getElementById('songFrame').src = 'https://www.youtube.com/embed/' + c.yt;
+  var reflection = document.getElementById('faithReflection');
+  var songFrame = document.getElementById('songFrame');
+  reflection.open = false;
+  songFrame.src = 'about:blank';
+  reflection.ontoggle = function () {
+    if (reflection.open && songFrame.getAttribute('src') === 'about:blank') {
+      songFrame.src = 'https://www.youtube.com/embed/' + c.yt;
+    }
+  };
   document.getElementById('songFrame').title = c.song + ' — ' + c.artist;
   var sn = document.getElementById('songName');
   sn.innerHTML = '<b>' + c.song + '</b> — ' + c.artist + '. ' + c.note;
