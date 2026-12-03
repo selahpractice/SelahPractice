@@ -83,17 +83,10 @@ footer .cp{font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text
 @media(max-width:620px){.tool{padding:104px 16px 72px;}.panel,.summary-panel,.howto{padding:22px 18px;}.card-grid{grid-template-columns:1fr;}.chips{grid-template-columns:1fr;}.actions .tbtn{flex:1 1 100%;}.jump a{flex:1 1 calc(50% - 10px);justify-content:center;}.tool p{font-size:19px;}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto;}.breath-circle::after{animation:none;}}
 </style>
+<link rel="stylesheet" href="selah.css">
 </head>
 <body>
-<nav>
-  <a class="brand" href="https://selahpractice.ca/">Selah Practice</a>
-  <div class="links">
-    <a href="https://selahpractice.ca/selah-checkup.html">Check-Up</a>
-    <a href="https://selahpractice.ca/selah-journal.html">Journal</a>
-    <a href="https://selahpractice.ca/selah-resources.html">Library</a>
-    <a href="https://selahpractice.ca/selah-about.html">About</a>
-  </div>
-</nav>
+<header class="selah-header"><a href="index.html"><img src="selah-logo.svg" alt="Selah Practice home" width="126" height="55"></a><nav aria-label="Main navigation"><a href="index.html#path">Start Here</a> <a href="selah-practices.html">Practices</a> <a href="selah-journal.html">Journal</a> <a href="selah-resources.html">Library</a> <a href="selah-arts.html">The Arts</a> <a href="selah-about.html">About</a></nav></header>
 
 <main class="tool">
   <span class="eyebrow">Selah Practice · Interactive Tool · Free</span>
@@ -273,15 +266,6 @@ var bw=document.getElementById('bw'), phases=[['breathe in',5000],['hold, gently
 (function next(){ if(!bw) return; bw.style.opacity=0; setTimeout(function(){ bw.textContent=phases[i][0]; bw.style.opacity=1; setTimeout(next,phases[i][1]); i=(i+1)%phases.length; },500); })();
 </script>
 
-<footer>
-  <div class="logo">Selah Practice</div>
-  <div class="fl">
-    <a href="https://selahpractice.ca/">Home</a>
-    <a href="https://selahpractice.ca/selah-journal.html">Journal</a>
-    <a href="https://selahpractice.ca/selah-resources.html">Library</a>
-    <a href="https://selahpractice.ca/selah-privacy-policy.html">Privacy Policy</a>
-  </div>
-  <div class="cp">© 2026 Selah Practice · Winnipeg · Every crack tells a story</div>
-</footer>
+<footer class="selah-footer"><div><a href="index.html#join">The Selah Letter</a> <a href="selah-crisis-checkin.html">Get urgent help</a> <a href="selah-studio-store.html">Selah Studio</a> <a href="mailto:hello@selahpractice.ca">Contact</a> <a href="selah-privacy-policy.html">Privacy</a></div><p>Selah Practice · Winnipeg, Manitoba · Educational and creative work by Peniel Eshetu.</p></footer>
 </body>
 </html>

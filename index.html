@@ -1,186 +1,29 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Selah Practice — The Bible said it first. Neuroscience is catching up.</title>
-<meta name="description" content="Selah Practice: the Bible said it first, neuroscience is catching up. Psychoneuroimmunology, attunement, and faith, for a body that has been carrying a lot. Start with the Idea, then the Map, then the Practices.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The art and science of being human | Selah Practice</title>
+<meta name="description" content="The art and science of being human">
 <link rel="icon" href="selah-icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#faf6ef;--card:#fffdf8;--cream:#f5eee0;--slate:#4a3423;--deep:#2e1f13;--ink:#38302a;--body:#5c554b;--muted:#96887a;--sand:#e7dcc8;--amber:#b07d35;--sage:#77815f;--radius:14px;--shadow:0 10px 30px rgba(74,52,35,.08)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}.wrap-wide{max-width:1080px;margin:0 auto;padding:0 24px}
-a{color:var(--slate)}img{max-width:100%}
-.script{font-family:'La Belle Aurore',cursive;font-weight:400;color:var(--slate)}
-.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:500;text-align:center}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--deep);line-height:1.15}
-h2{font-size:38px;text-align:center;margin-top:14px}
-.lede{max-width:620px;margin:16px auto 0;text-align:center;color:var(--body);font-size:18px;font-weight:300}
-section{padding:72px 0}
-.btn{display:inline-block;padding:14px 30px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--slate)}
-.btn.solid{background:var(--slate);color:#f6f1e8}.btn.ghost{background:transparent;color:var(--slate)}
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
-header img.logo{height:46px;width:auto}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:14.5px;color:var(--slate)}
-nav a.navbtn{border:1.5px solid var(--slate);padding:9px 20px;border-radius:99px;font-weight:500}
-@media(max-width:760px){nav a:not(.navbtn){display:none}}
-.hero{padding:88px 0 64px;text-align:center}
-.hero img.mark{width:min(300px,72%);height:auto;margin:0 auto}
-.hero h1{font-size:46px;margin-top:26px}
-@media(max-width:560px){.hero h1{font-size:36px}}
-.hero h1 em{font-style:italic;color:var(--amber)}
-.hero p.sub{margin:18px auto 0;color:var(--body);font-size:18.5px;font-weight:300;max-width:540px}
-.hero .ctas{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero .tagline{margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--slate)}
-.doors{max-width:680px;margin:0 auto}
-.door{display:flex;gap:26px;align-items:baseline;padding:34px 10px;border-bottom:1px solid var(--sand);text-decoration:none}
-.door:first-child{border-top:1px solid var(--sand)}
-.door .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);min-width:38px}
-.door h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.2}
-.door p{color:var(--body);font-weight:300;margin-top:6px;font-size:16.5px}
-.door .go{margin-left:auto;color:var(--amber);font-size:20px;align-self:center}
-.door:hover h3{color:var(--amber)}
-.numsec{max-width:680px;margin:0 auto;padding:38px 0;border-bottom:1px solid var(--sand)}
-.numsec:last-child{border-bottom:none}
-.numsec .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber)}
-.numsec h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);margin-top:8px;line-height:1.2}
-.numsec p{color:var(--body);font-weight:300;margin-top:10px}
-.numsec p b{color:var(--ink);font-weight:500}
-.numsec blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--slate);margin-top:10px;line-height:1.45}
-.holdon{text-align:center;padding:56px 0 8px}
-.holdon .script{font-size:32px}
-.holdon blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;color:var(--deep);margin-top:12px}
-.holdon .href{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.holdon p{color:var(--body);font-weight:300;margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto}
-.lineage{margin-top:44px;text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:18px}
-.role{margin-top:10px;color:var(--amber);font-size:14px;letter-spacing:2px;text-transform:uppercase;text-align:center}
-.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.chip{border:1px solid #ddd0ba;background:#fffdf9;border-radius:99px;padding:7px 15px;font-size:13px;color:var(--slate)}
-.signature{margin-top:34px;border-top:1px solid #ddd0ba;padding-top:20px;text-align:center}
-.signature .sign-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);line-height:1.1}
-.signature .under{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.contact-box{max-width:560px;margin:40px auto 0;background:var(--card);border:1px solid var(--sand);border-radius:var(--radius);box-shadow:var(--shadow);padding:38px 34px}
-.contact-box form{display:flex;gap:10px;flex-wrap:wrap}
-.contact-box input[type=email]{flex:1;min-width:220px;padding:14px 18px;border:1.5px solid var(--sand);border-radius:99px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
-.contact-box button{padding:14px 28px;border-radius:99px;border:1.5px solid var(--slate);background:var(--slate);color:#f6f1e8;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer}
-.contact-box .done{display:none;text-align:center;color:var(--sage);font-size:16.5px;padding:10px 0}
-.contact-box .alt{margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px}
-footer{background:#211507;color:#c9b99a;padding:64px 0 44px;text-align:center}
-footer img{height:64px;width:auto;margin:0 auto}
-footer .flinks{margin-top:26px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
-footer .flinks a{color:#ece1cb;text-decoration:none;font-size:14.5px}
-footer .disc{max-width:680px;margin:30px auto 0;font-size:13px;line-height:1.7;color:#a08b6d}
-footer .small{margin-top:18px;font-size:13px;color:#8a755a}
-
-.band{background:#2e1f13;padding:72px 0;text-align:center}
-.band .eyebrow{color:#e8c98f}.band h2{color:#f6f1e8}
-.band p{color:#c9b99a;max-width:620px;margin:16px auto 0;font-weight:300;font-size:18px}
-.band a{color:#e8c98f;font-weight:500}
-.more{color:var(--amber);font-weight:500;text-decoration:none}
-.hl{max-width:680px;margin:0 auto;padding:28px 0;border-bottom:1px solid var(--sand)}
-.hl h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:var(--deep);line-height:1.25}
-.hl p{color:var(--body);font-weight:300;margin-top:8px}
-.tag{display:inline-block;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);border:1px solid var(--sand);border-radius:99px;padding:4px 12px;margin-top:10px;background:#fffdf9}
-.aboutgrid{display:grid;grid-template-columns:290px 1fr;gap:44px;align-items:center;max-width:940px;margin:0 auto}
-@media(max-width:760px){.aboutgrid{grid-template-columns:1fr}}
-.photo-ph{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radius);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;box-shadow:var(--shadow)}
-.photo-ph img{width:150px;height:auto}
-.photo-ph span{font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);line-height:1.7}
-.hero-left{text-align:left}.hero-left .eyebrow{text-align:left}.hero-left .role{text-align:left}
-.hero-left p.sub{margin-left:0;margin-right:0;max-width:560px}
-</style>
-</head>
-<body>
-
-<header>
-  <div class="wrap-wide header-in">
-    <a href="index.html"><img class="logo" src="selah-logo.svg" alt="Selah Practice"></a>
-    <nav>
-      <a href="selah-about.html">About</a>
-      <a href="selah-practice.html">Practice</a>
-      <a href="selah-journal.html">Blog</a>
-      <a href="selah-resources.html">Library</a>
-      <a href="selah-childrens-book.html">Book</a>
-      <a href="selah-studio-store.html">Studio</a>
-      <a class="navbtn" href="index.html#join">Join the Letter</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="wrap">
-    <img class="mark" src="selah-logo.svg" alt="Selah Practice">
-    <h1>Welcome to <em>Selah.</em></h1>
-    <p class="tagline">The science of being met. The God who heals.</p>
-    <p class="sub">The Bible said it first. Neuroscience is catching up. Selah is where the two meet — psychoneuroimmunology, attunement, and faith, for a body that has been carrying a lot. A hub, a home — beautifully learning, comforted, heard, seen, felt.</p>
-    <div class="ctas">
-      <a class="btn solid" href="#path">Start here →</a>
-      <a class="btn ghost" href="selah-resources.html">Browse the Library</a>
-    </div>
-    <p style="margin-top:22px;color:var(--muted);font-size:14.5px;">In a hard moment right now? <a href="selah-crisis-checkin.html">Crisis Check-In →</a> or call/text <b>988</b>.</p>
-    <p style="margin-top:22px;color:var(--muted);font-size:14.5px;">Built by Peniel Eshetu in Winnipeg — <a href="selah-about.html">meet her here →</a></p>
-  </div>
-</div>
-
-<section id="path" style="padding-top:8px;">
-  <div class="wrap">
-    <div class="eyebrow">The Path · In Order</div>
-    <h2>Four steps. That's the whole order.</h2>
-    <p class="lede">Everything Selah has made lives in these four steps, in this order. Nothing else is on this page — the rest is saved in the Library, one tap away.</p>
-    <div class="doors" style="margin-top:36px;">
-      <a class="door" href="selah-the-idea.html"><span class="num">01</span><span><h3>The Idea</h3><p>The Bible said it first. Neuroscience is catching up. The claim, the six pairings, and why it matters for your body.</p></span><span class="go">→</span></a>
-      <a class="door" href="selah-checkup.html"><span class="num">02</span><span><h3>The Map</h3><p>The Check-Up: a free, quiet look at six domains of a whole life — a first picture of where the weight is sitting.</p></span><span class="go">→</span></a>
-      <a class="door" href="selah-resources.html#the-practices"><span class="num">03</span><span><h3>The Practices</h3><p>STILL, Regulate, Rooted, and the rest — the practices, in the order to use them.</p></span><span class="go">→</span></a>
-      <a class="door" href="selah-journal.html"><span class="num">04</span><span><h3>The Deepening</h3><p>Wrestling Beautifully, poetry, Selah Spoken, and the Selah Letter — for the road that stays hard.</p></span><span class="go">→</span></a>
-    </div>
-    <p style="text-align:center;margin-top:36px;color:var(--body);font-weight:300;">Everything else Selah has made — every tool, every guide, every essay — lives in the <a class="more" href="selah-resources.html">Library, in this same order →</a></p>
-  </div>
-</section>
-
-<section id="join" style="padding-top:24px;">
-  <div class="wrap">
-    <div class="eyebrow">Stay Close</div>
-    <h2>Join the Letter</h2>
-    <p class="lede">One quiet letter a week from me, available now — and first word when one-to-one sessions open in 2028.</p>
-    <div class="contact-box">
-      <form id="letterForm">
-        <input type="email" name="email" required placeholder="Your email address" aria-label="Email address">
-        <input type="hidden" name="_subject" value="New Selah subscriber (therapist homepage)">
-        <button type="submit">Join free</button>
-      </form>
-      <div class="done" id="letterDone">You're in. <a href="selah-welcome-email.html">Read your first Selah Letter now →</a></div>
-      <p class="alt">Prefer email? Write to <a href="mailto:hello@selahpractice.ca">hello@selahpractice.ca</a></p>
-    </div>
-    <p style="text-align:center;margin-top:26px;"><a class="btn ghost" href="selah-poetry-collection.html">Poetry</a> &nbsp; <a class="btn ghost" href="https://open.spotify.com/show/59q4drq5Pc0QuTgFpvym3L" target="_blank" rel="noopener">Selah Spoken</a></p>
-  </div>
-</section>
-
-<footer>
-  <div class="wrap-wide">
-    <img src="selah-logo-dark.svg" alt="Selah Practice">
-    <div class="flinks">
-      <a href="selah-about.html">About</a><a href="selah-practice.html">Practice</a><a href="selah-journal.html">Blog / Journal</a><a href="selah-resources.html">Resources</a><a href="selah-childrens-book.html">Book</a><a href="selah-studio-store.html">Studio</a><a href="selah-privacy-policy.html">Privacy</a><a href="https://www.instagram.com/selahpractice_/" target="_blank" rel="noopener">Instagram</a>
-    </div>
-    <p class="disc">Selah Practice is a practice in formation. Peniel Eshetu is an MSW candidate and health educator — not yet a registered social worker or therapist — and nothing on this site is therapy, counselling, or medical advice. The resources here are educational and supportive. If you are in crisis, call or text 988 (Canada &amp; US) or go to your nearest emergency department.</p>
-    <p class="small">Every crack tells a story. Every repair shines with strength. · Winnipeg, Manitoba · © 2026 Selah Practice</p>
-  </div>
-</footer>
-
-<script>
-document.getElementById('letterForm').addEventListener('submit', function(e){
-  e.preventDefault();
-  var form = e.target, data = new FormData(form);
-  fetch('https://formsubmit.co/ajax/hello@selahpractice.ca', {method:'POST', body:data, headers:{'Accept':'application/json'}})
-  .then(function(){ form.style.display='none'; document.getElementById('letterDone').style.display='block'; })
-  .catch(function(){ form.style.display='none'; document.getElementById('letterDone').style.display='block'; });
-});
-</script>
-
-</body>
-</html>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&amp;family=DM+Sans:wght@400;500;650;700&amp;display=swap">
+<link rel="stylesheet" href="selah.css">
+</head><body class="selah-new">
+<a class="selah-skip" href="#main-content">Skip to content</a>
+<header class="selah-header"><a href="index.html"><img src="selah-logo.svg" alt="Selah Practice home" width="126" height="55"></a><nav aria-label="Main navigation"><a href="index.html#path">Start Here</a> <a href="selah-practices.html">Practices</a> <a href="selah-journal.html">Journal</a> <a href="selah-resources.html">Library</a> <a href="selah-arts.html">The Arts</a> <a href="selah-about.html">About</a></nav></header>
+<main id="main-content">
+<section class="selah-hero">
+<div><p class="eyebrow">Selah Practice</p><h1>The art and science of being human</h1>
+<p class="lede">An evolving practice of whole-person restoration, where health, relationships, Christian faith and creative life can be held together.</p>
+<p><a class="primary" href="#path">Find a place to begin</a></p>
+<p><a href="selah-crisis-checkin.html">Get urgent help</a></p></div>
+<img src="about-peniel-sunflower.jpg" alt="Peniel Eshetu holding a sunflower" width="500" height="666">
+</section><section id="path"><h2>Begin with what you need</h2><div class="selah-grid">
+<article class="selah-card"><h3><a href="selah-practices.html">A practice for today</a></h3><p>A quiet pause, a little room for a feeling, or a plan for a hard moment.</p></article>
+<article class="selah-card"><h3><a href="selah-resources.html">Help understanding a pattern</a></h3><p>Read about the body, relationships and ways to ask for care.</p></article>
+<article class="selah-card"><h3><a href="selah-arts.html">Something to spend time with</a></h3><p>Poems, spoken work and stories that leave room for the questions.</p></article>
+</div></section><section><h2>From Selah</h2><div class="selah-grid">
+<article class="selah-card"><h3><a href="selah-letter-02.html">The God Who Sees in the Dark</a></h3><p>A devotional from the Selah Letter on Hagar, being seen, and praying honestly.</p></article>
+<article class="selah-card"><h3><a href="selah-journal.html">The Journal</a></h3><p>Writing on inner life, chronic illness, faith and the places where they meet.</p></article>
+<article class="selah-card"><h3><a href="selah-about.html">Meet Peniel</a></h3><p>The experiences and disciplines that shape Selah Practice.</p></article>
+</div></section><section class="selah-prose"><div id="join"><p class="eyebrow">The Selah Letter</p><h2>A letter for the life you’re living</h2><p>Christian reflections, essays and creative work from Peniel.</p><p><a class="primary" href="https://substack.com/@selahpractice">Find Selah on Substack</a></p><p><a href="selah-letter-02.html">Read a devotional here</a></p></div></section>
+</main>
+<footer class="selah-footer"><div><a href="index.html#join">The Selah Letter</a> <a href="selah-crisis-checkin.html">Get urgent help</a> <a href="selah-studio-store.html">Selah Studio</a> <a href="mailto:hello@selahpractice.ca">Contact</a> <a href="selah-privacy-policy.html">Privacy</a></div><p>Selah Practice · Winnipeg, Manitoba · Educational and creative work by Peniel Eshetu.</p></footer>
+</body></html>
