@@ -267,3 +267,21 @@ body.selah-linked {
   letter-spacing: normal;
   text-transform: none;
 }
+
+.selah-find-link { text-align: center; margin-top: 24px; }
+.selah-resource-search { max-width: 32rem; margin: 24px auto; text-align: left; }
+.selah-resource-search label { display: block; font-weight: 500; }
+.selah-resource-search input {
+  width: 100%;
+  min-height: 44px;
+  margin-top: 6px;
+  padding: 8px 12px;
+  border: 1px solid var(--selah-slate);
+  border-radius: 8px;
+  background: #fffdf8;
+  color: var(--selah-ink);
+  font: inherit;
+}
+.selah-resource-jumps { line-height: 2.15; }
+#resource-results section { padding-block: 24px; }
+#resource-results a { display: inline-block; padding-block: 5px; }
