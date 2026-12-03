@@ -1,165 +1,56 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>About — Peniel Eshetu | Selah Practice</title>
-<meta name="description" content="About Peniel Eshetu — in her own words: health education, the wounded healer, and the integrative practice she is building in Winnipeg.">
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About Peniel Eshetu | Selah Practice</title>
+<meta name="description" content="Meet Peniel Eshetu and discover the work behind Selah Practice, an interdisciplinary practice of whole-person restoration.">
 <link rel="icon" href="selah-icon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
-<style>
-:root{--paper:#faf6ef;--card:#fffdf8;--cream:#f5eee0;--slate:#4a3423;--deep:#2e1f13;--ink:#38302a;--body:#5c554b;--muted:#96887a;--sand:#e7dcc8;--amber:#b07d35;--sage:#77815f;--radius:14px;--shadow:0 10px 30px rgba(74,52,35,.08)}
-*{margin:0;padding:0;box-sizing:border-box}html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:'DM Sans',sans-serif;font-size:17px;line-height:1.65;-webkit-font-smoothing:antialiased}
-.wrap{max-width:860px;margin:0 auto;padding:0 24px}.wrap-wide{max-width:1080px;margin:0 auto;padding:0 24px}
-a{color:var(--slate)}img{max-width:100%}
-.script{font-family:'La Belle Aurore',cursive;font-weight:400;color:var(--slate)}
-.eyebrow{font-size:12px;letter-spacing:4px;text-transform:uppercase;color:var(--amber);font-weight:500;text-align:center}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:500;color:var(--deep);line-height:1.15}
-h2{font-size:38px;text-align:center;margin-top:14px}
-.lede{max-width:620px;margin:16px auto 0;text-align:center;color:var(--body);font-size:18px;font-weight:300}
-section{padding:72px 0}
-.btn{display:inline-block;padding:14px 30px;border-radius:99px;font-size:15px;font-weight:500;text-decoration:none;border:1.5px solid var(--slate)}
-.btn.solid{background:var(--slate);color:#f6f1e8}.btn.ghost{background:transparent;color:var(--slate)}
-header{position:sticky;top:0;z-index:50;background:rgba(250,246,239,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--sand)}
-.header-in{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:14px 0}
-header img.logo{height:46px;width:auto}
-nav{display:flex;align-items:center;gap:24px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:14.5px;color:var(--slate)}
-nav a.navbtn{border:1.5px solid var(--slate);padding:9px 20px;border-radius:99px;font-weight:500}
-@media(max-width:760px){nav a:not(.navbtn){display:none}}
-.hero{padding:88px 0 64px;text-align:center}
-.hero img.mark{width:min(300px,72%);height:auto;margin:0 auto}
-.hero h1{font-size:46px;margin-top:26px}
-@media(max-width:560px){.hero h1{font-size:36px}}
-.hero h1 em{font-style:italic;color:var(--amber)}
-.hero p.sub{margin:18px auto 0;color:var(--body);font-size:18.5px;font-weight:300;max-width:540px}
-.hero .ctas{margin-top:30px;display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
-.hero .tagline{margin-top:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:19px;color:var(--slate)}
-.doors{max-width:680px;margin:0 auto}
-.door{display:flex;gap:26px;align-items:baseline;padding:34px 10px;border-bottom:1px solid var(--sand);text-decoration:none}
-.door:first-child{border-top:1px solid var(--sand)}
-.door .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);min-width:38px}
-.door h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.2}
-.door p{color:var(--body);font-weight:300;margin-top:6px;font-size:16.5px}
-.door .go{margin-left:auto;color:var(--amber);font-size:20px;align-self:center}
-.door:hover h3{color:var(--amber)}
-.numsec{max-width:680px;margin:0 auto;padding:38px 0;border-bottom:1px solid var(--sand)}
-.numsec:last-child{border-bottom:none}
-.numsec .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber)}
-.numsec h3{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);margin-top:8px;line-height:1.2}
-.numsec p{color:var(--body);font-weight:300;margin-top:10px}
-.numsec p b{color:var(--ink);font-weight:500}
-.numsec blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:21px;color:var(--slate);margin-top:10px;line-height:1.45}
-.holdon{text-align:center;padding:56px 0 8px}
-.holdon .script{font-size:32px}
-.holdon blockquote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:25px;color:var(--deep);margin-top:12px}
-.holdon .href{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:var(--muted);margin-top:8px}
-.holdon p{color:var(--body);font-weight:300;margin-top:14px;max-width:520px;margin-left:auto;margin-right:auto}
-.lineage{margin-top:44px;text-align:center;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif;font-size:18px}
-.role{margin-top:10px;color:var(--amber);font-size:14px;letter-spacing:2px;text-transform:uppercase;text-align:center}
-.chips{margin-top:26px;display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
-.chip{border:1px solid #ddd0ba;background:#fffdf9;border-radius:99px;padding:7px 15px;font-size:13px;color:var(--slate)}
-.signature{margin-top:34px;border-top:1px solid #ddd0ba;padding-top:20px;text-align:center}
-.signature .sign-name{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--deep);line-height:1.1}
-.signature .under{font-size:12.5px;letter-spacing:2.5px;text-transform:uppercase;color:var(--muted);margin-top:4px}
-.contact-box{max-width:560px;margin:40px auto 0;background:var(--card);border:1px solid var(--sand);border-radius:var(--radius);box-shadow:var(--shadow);padding:38px 34px}
-.contact-box form{display:flex;gap:10px;flex-wrap:wrap}
-.contact-box input[type=email]{flex:1;min-width:220px;padding:14px 18px;border:1.5px solid var(--sand);border-radius:99px;font-size:15.5px;font-family:inherit;background:#fff;color:var(--ink)}
-.contact-box button{padding:14px 28px;border-radius:99px;border:1.5px solid var(--slate);background:var(--slate);color:#f6f1e8;font-size:15px;font-weight:500;font-family:inherit;cursor:pointer}
-.contact-box .done{display:none;text-align:center;color:var(--sage);font-size:16.5px;padding:10px 0}
-.contact-box .alt{margin-top:18px;text-align:center;color:var(--muted);font-size:14.5px}
-footer{background:#211507;color:#c9b99a;padding:64px 0 44px;text-align:center}
-footer img{height:64px;width:auto;margin:0 auto}
-footer .flinks{margin-top:26px;display:flex;gap:24px;justify-content:center;flex-wrap:wrap}
-footer .flinks a{color:#ece1cb;text-decoration:none;font-size:14.5px}
-footer .disc{max-width:680px;margin:30px auto 0;font-size:13px;line-height:1.7;color:#a08b6d}
-footer .small{margin-top:18px;font-size:13px;color:#8a755a}
-
-.band{background:#2e1f13;padding:72px 0;text-align:center}
-.band .eyebrow{color:#e8c98f}.band h2{color:#f6f1e8}
-.band p{color:#c9b99a;max-width:620px;margin:16px auto 0;font-weight:300;font-size:18px}
-.band a{color:#e8c98f;font-weight:500}
-.more{color:var(--amber);font-weight:500;text-decoration:none}
-.hl{max-width:680px;margin:0 auto;padding:28px 0;border-bottom:1px solid var(--sand)}
-.hl h3{font-family:'Cormorant Garamond',serif;font-size:27px;font-weight:600;color:var(--deep);line-height:1.25}
-.hl p{color:var(--body);font-weight:300;margin-top:8px}
-.tag{display:inline-block;font-size:11.5px;letter-spacing:1.6px;text-transform:uppercase;color:var(--amber);border:1px solid var(--sand);border-radius:99px;padding:4px 12px;margin-top:10px;background:#fffdf9}
-.aboutgrid{display:grid;grid-template-columns:290px 1fr;gap:44px;align-items:center;max-width:940px;margin:0 auto}
-@media(max-width:760px){.aboutgrid{grid-template-columns:1fr}}
-.photo-ph{background:var(--cream);border:1px solid var(--sand);border-radius:var(--radius);aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:28px;text-align:center;box-shadow:var(--shadow)}
-.photo-ph img{width:150px;height:auto}
-.photo-ph span{font-size:12.5px;letter-spacing:2.2px;text-transform:uppercase;color:var(--muted);line-height:1.7}
-.hero-left{text-align:left}.hero-left .eyebrow{text-align:left}.hero-left .role{text-align:left}
-.hero-left p.sub{margin-left:0;margin-right:0;max-width:560px}
-.about-photo{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/5}.about-photo img{width:100%;height:100%;object-fit:cover;display:block}.about-strip{border-radius:18px;overflow:hidden;margin:34px 0}.about-strip img{width:100%;height:220px;object-fit:cover;display:block}/* integrated-sunflower */ body{position:relative;overflow-x:hidden}  header,section,footer,.hero{position:relative;z-index:1} .hero{background:linear-gradient(90deg,var(--cream) 0%,var(--cream) 52%,rgba(243,233,215,.72) 66%,rgba(243,233,215,0) 88%),url("about-peniel-sunflower.jpg") right center/auto 100% no-repeat;min-height:520px;display:flex;align-items:center} .aboutgrid{grid-template-columns:1fr!important;max-width:620px} .hero-left{background:none;padding:0} @media(max-width:760px){.hero{background:linear-gradient(180deg,rgba(243,233,215,.55),var(--cream) 72%),url("about-peniel-sunflower.jpg") center top/cover no-repeat;min-height:620px;align-items:flex-end} body::before,body::after{width:90px;opacity:.22}}.wrap{position:relative}.sunflower-scatter{position:absolute;width:190px;height:190px;object-fit:cover;opacity:.5;pointer-events:none;-webkit-mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%);mask-image:radial-gradient(ellipse at center,#000 45%,transparent 72%)}.scatter-a{left:-205px;top:18%}.scatter-b{right:-205px;top:38%}.scatter-c{left:-190px;top:58%}.scatter-d{right:-190px;top:78%}@media(max-width:1100px){.sunflower-scatter{display:none}}</style>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&amp;family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&amp;display=swap">
 <link rel="stylesheet" href="selah.css">
-</head>
-<body>
-
+</head><body class="selah-new">
+<a class="selah-skip" href="#main-content">Skip to content</a>
 <header class="selah-header"><div class="selah-header-inner"><a href="index.html"><img src="selah-logo.svg" alt="Selah Practice home" width="126" height="55"></a><nav aria-label="Main navigation"><a href="index.html#path">Start Here</a> <a href="selah-practices.html">Practices</a> <a href="selah-journal.html">Journal</a> <a href="selah-resources.html">Library</a> <a href="selah-arts.html">The Arts</a> <a href="selah-about.html" aria-current="page">About</a></nav></div></header>
-
-<div class="hero" style="padding-bottom:24px;">
-  <div class="wrap-wide">
-    <div class="aboutgrid">
-      
-      <div class="hero-left">
-        <div class="eyebrow">About</div>
-        <h1>Peniel Eshetu</h1>
-        <p class="sub">I'm Peniel Eshetu. My work has never fit in one room, so I stopped trying to make it fit. I'm a health educator and a social work student building an integrative practice in Winnipeg — for people whose care has to hold body, mind, soul, and spirit together, because that's how a life actually works.</p>
-      </div>
-    </div>
+<main id="main-content">
+<section class="selah-hero selah-about-hero">
+  <div>
+    <p class="eyebrow">About Selah Practice</p>
+    <h1>Meet Peniel Eshetu</h1>
+    <p class="lede">I’m a health educator, social work student, and the founder of Selah Practice in Winnipeg. This is where I explore what it means to care for a whole person.</p>
   </div>
-</div>
-
-<section style="padding-top:16px;">
-  <div class="wrap">
-    <div class="numsec"><span class="num">01</span><h3>How I got here</h3>
-      <p>I began in public health. For years my work was cancer prevention: teaching nutrition, helping people stop smoking, and carrying screening education into schools and communities. Even then, I was asking how the whole person fits into the numbers.</p>
-      <p>Then I joined a research cohort asking a question that has stayed with me: why do some people get cancer, and others don't? It opened more questions than it answered. The body, I started to see, is telling a larger story than we usually listen for.</p>
-      <p>Later I worked on the front lines, where health becomes survival: crisis lines, youth residential care, and overnight support for young people in hard seasons. That work changed how I understand care. A protocol only matters if it can reach a person at 2 a.m., in a body that is frightened and exhausted.</p></div>
-    <img class="sunflower-scatter scatter-a" src="about-sunflower-head.jpg" alt=""><div class="numsec"><span class="num">02</span><h3>The wounded healer</h3>
-      <p>Underneath all of it is the real credential: <b>I am a wounded healer.</b> I live with chronic illness. I know what it is to have a fractured relationship with the healthcare system — to be handed normal results while your body disagrees — and to hold a faith that had to learn how to limp.</p>
-      <p>That taught me what no textbook covers: body, mind, soul, and spirit were never separate, and the church and the clinic each hold only half of what a hurting person needs. My postgraduate training in <b>clinical psychoneuroimmunology</b> gave that conviction a science — a language for how stress, immunity, and belief speak to one another.</p>
-      <p>I lived through early adversity and learned to keep a great deal to myself. I also live with psoriasis and thyroid illness. Learning to pay attention to how these experiences sit together in my life has changed how I think about care. My education gave me the map: health science, PNI, and now social work and integrative health. Breath and somatic release started the healing. It is still a process, not a finished testimony.</p>
-      <p>And it was in the pause that I found my way back. Not after the healing, and not because I finally tried harder — it was in the Selah, in the stopping, that I found God.</p>
-      <p>My name carries this story. <b>Peniel</b> is the place Jacob named after wrestling through the night &mdash; it means <i>face of God</i> (Genesis 32:30). The blessing came in the wrestling, not after it. That is the ground Selah is built on, and I tell the story in full on the <a href="selah-practice.html">Practice page</a>.</p></div>
-    <div class="numsec"><span class="num">03</span><h3>Why Selah exists</h3>
-      <p>I am building the resource I wish had existed. Living as a Christian with chronic illness is fragmenting: one specialist for the body, a sermon for the spirit, a well-meaning "just pray more" for everything in between — and you, in the middle, expected to function like someone who doesn't carry what you carry. Some of what I carry is invisible, including ADHD, which is a disability too. And the help that does exist is scattered, so gathering it becomes its own exhaustion.</p>
-      <p>So Selah gathers. The science, the Scripture, the practical steps, and honest signposts to the best of what others have made — in one place, with a home. I do the finding and the connecting, so you don't have to.</p>
-      <p>And to be honest about what this is: <b>I am not a doctor. I’m a social work student and health educator.</b> What I have is a lot of knowledge — because my body was my research. Selah is not a clinic, not a disability agency, and not a replacement for your own providers. I am a navigator — and an encourager for the road you are already walking.</p></div>
-    <img class="sunflower-scatter scatter-b" src="about-sunflower-top.jpg" alt=""><div class="numsec"><span class="num">04</span><h3>Education &amp; Training</h3>
-      <p><b>Bachelor of Health Science (BHSc)</b><br>
-      <b>Certificate in Public Health</b><br>
-      <b>Certified Health Educator</b><br>
-      <b>Postgraduate Studies in Clinical Psychoneuroimmunology</b> — Pruimboom Institute (inaugural cohort)<br>
-      <b>Master of Health Science (MHSc) Candidate</b> — Integrative Health and Functional/Integrative Nutrition, Northwestern Health Sciences University<br>
-      <b>Master of Social Work (MSW) Candidate</b> — Delaware State University (commenced Fall 2026; pathway to Registered Social Worker designation)<br>
-      <b>National Board Certified Health &amp; Wellness Coach (NBC-HWC) Candidate</b></p>
-      <p>My academic training provides the framework. My lived experience with illness shapes how I apply it. Selah brings the two together.</p>
-</div>
-    <img class="sunflower-scatter scatter-c" src="about-sunflower-leaf.jpg" alt=""><div class="numsec"><span class="num">05</span><h3>How Selah holds this</h3>
-      <p><b>Intellectual clarity.</b> I will distinguish established scientific evidence from my own theoretical synthesis. If I am connecting patterns, I will say so.</p>
-      <p><b>Accessibility.</b> Complex concepts should become understandable without becoming shallow. Plain language, real depth.</p>
-      <p><b>Professional credibility.</b> I will clearly distinguish my current training, the educational resources here, and my future clinical aspirations.</p>
-      <p><b>Originality.</b> Selah is not another generic nervous-system wellness platform. This is my own perspective: Scripture, science, body, and story held together.</p>
-      <p><b>Humanity.</b> There is a real woman behind these ideas. You'll meet her in the poetry, the essays, and the voice here.</p>
-    </div>
-    <img class="sunflower-scatter scatter-d" src="about-sunflower-head.jpg" alt=""><div class="numsec"><span class="num">06</span><h3>What I'm building</h3>
-      <p>I'm building Selah Practice slowly, and on purpose. Right now, that means resources you can use today and a weekly letter. A children's book is in the works. I will share details about future services when the scope and timing are confirmed.</p>
-      <p>I play piano. I write poetry and devotional work. And I make soap by hand — you'll find that maker's side of me in <a href="selah-studio-store.html">Selah Studio</a>, the side door into this practice.</p>
-      <div class="signature">
-        <div class="sign-name">Peniel Eshetu</div>
-        <div class="under">Founder, Selah Practice</div>
-      </div>
-      <p style="text-align:center;margin-top:26px;"><a class="btn solid" href="selah-practice.html">Read Wrestling Beautifully</a> &nbsp; <a class="btn ghost" href="index.html#join">Join the Letter</a></p>
-    </div>
-  </div>
+  <img src="about-peniel-sunflower.jpg" alt="Peniel Eshetu holding a sunflower" width="500" height="666">
 </section>
 
-<footer class="selah-footer"><img src="selah-logo-dark.svg" alt="Selah Practice" width="148" height="64"><div><a href="index.html#join">The Selah Letter</a> <a href="selah-crisis-checkin.html">Get urgent help</a> <a href="selah-studio-store.html">Selah Studio</a> <a href="mailto:hello@selahpractice.ca">Contact</a> <a href="selah-privacy-policy.html">Privacy</a></div><p>Selah Practice · Winnipeg, Manitoba · Educational and creative work by Peniel Eshetu.</p></footer>
+<section class="selah-prose">
+  <h2>Why I’m building Selah</h2>
+  <p>Living with chronic illness taught me how often care arrives in pieces. In one room I could talk about symptoms. In another I could talk about faith. The appointments, the questions about who I was becoming, and the sheer work of getting through a day all belonged to the same life. I wanted a place where I could talk about that life in full.</p>
+  <p>Selah is the practice I’m building out of that question. Whole-person restoration can mean feeling more at home in the life you have, being able to ask for something you need, or having room for wonder on an ordinary day. There is room in that vision for people still living with illness, pain, and unanswered prayer.</p>
+</section>
 
-</body>
-</html>
+<section class="selah-prose">
+  <h2>The work that shaped me</h2>
+  <p>I began in public health, teaching about nutrition, tobacco cessation, and cancer screening in schools and communities. I joined a research cohort asking why some people develop cancer while others don’t. Later, I worked on crisis lines and in youth residential care, including overnight support. I learned to ask what care feels like to the person receiving it, especially when they’re frightened, tired, or unsure what they can ask for.</p>
+  <p>My study of psychoneuroimmunology gives me a way to explore relationships among stress, the nervous system, and immune function. Attachment and depth psychology help me think about how we protect ourselves and learn to trust. Existential psychology makes room for questions of identity and meaning. Social work keeps me asking who has access to care, what the circumstances allow, and what dignity looks like in that particular room.</p>
+</section>
+
+<section class="selah-prose">
+  <h2>Faith, wrestling, and the work of making</h2>
+  <p>My name comes from the place Jacob names after wrestling through the night. He leaves Peniel, the face of God, with a blessing and a limp. I return to that story because it makes room for someone to be blessed in a body that still carries what happened.</p>
+  <p>Christian faith gives this practice a language for lament, prayer, and hope. I also write poetry, play piano, and make things by hand. A poem can sit with an unfinished question. A story for a child can show what listening feels like. Both are part of how I do this work.</p>
+  <p><a href="selah-practice.html">Read Wrestling Beautifully</a> · <a href="selah-arts.html">Explore The Arts</a></p>
+</section>
+
+<section class="selah-prose">
+  <h2>Training and scope</h2>
+  <p>Selah currently offers education, self-directed reflection, and creative work. I distinguish research findings from my own interpretations, Christian reflections, and lived experience. The site’s resources can accompany care from someone qualified to advise you personally.</p>
+  <ul>
+    <li>Bachelor of Health Science (BHSc)</li>
+    <li>Certificate in Public Health</li>
+    <li>Certified Health Educator</li>
+    <li>Postgraduate studies in Clinical Psychoneuroimmunology, Pruimboom Institute (inaugural cohort)</li>
+    <li>Master of Health Science candidate in Integrative Health and Functional/Integrative Nutrition, Northwestern Health Sciences University</li>
+    <li>Master of Social Work candidate, Delaware State University</li>
+    <li>National Board Certified Health &amp; Wellness Coach (NBC-HWC) candidate</li>
+  </ul>
+  <p><a class="primary" href="selah-the-idea.html">Read the Selah approach</a></p>
+</section>
+</main>
+<footer class="selah-footer"><img src="selah-logo-dark.svg" alt="Selah Practice" width="148" height="64"><div><a href="index.html#join">The Selah Letter</a> <a href="selah-crisis-checkin.html">Get urgent help</a> <a href="selah-studio-store.html">Selah Studio</a> <a href="mailto:hello@selahpractice.ca">Contact</a> <a href="selah-privacy-policy.html">Privacy</a></div><p>Selah Practice · Winnipeg, Manitoba · Educational and creative work by Peniel Eshetu.</p></footer>
+</body></html>

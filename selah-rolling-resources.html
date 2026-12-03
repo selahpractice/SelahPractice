@@ -41,6 +41,8 @@ nav a.navbtn{border:1.5px solid var(--slate);padding:9px 20px;border-radius:99px
 .doors{max-width:680px;margin:0 auto}
 .door{display:flex;gap:26px;align-items:baseline;padding:34px 10px;border-bottom:1px solid var(--sand);text-decoration:none}
 .door:first-child{border-top:1px solid var(--sand)}
+.door .resource-kind{font-size:22px;min-width:110px}
+@media(max-width:560px){.door{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px}.door .resource-kind{grid-column:1/-1;min-width:0}.door p{overflow-wrap:anywhere}}
 .door .num{font-family:'Cormorant Garamond',serif;font-size:20px;color:var(--amber);min-width:38px}
 .door h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.2}
 .door p{color:var(--body);font-weight:300;margin-top:6px;font-size:16.5px}
@@ -97,7 +99,7 @@ footer .small{margin-top:18px;font-size:13px;color:#8a755a}
 .resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin-top:36px}.resource-card{display:flex;gap:18px;align-items:flex-start;background:rgba(255,255,255,.34);border:1px solid var(--sand);border-radius:18px;padding:18px}.resource-card img{width:92px;height:132px;object-fit:cover;border-radius:10px;flex:0 0 auto;background:#fff}.resource-card h3{margin:0 0 8px}.resource-card p{margin:0}.resource-wide{max-width:1240px;margin:0 auto;padding:0 28px}@media(max-width:900px){.resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:640px){.resource-grid{grid-template-columns:1fr}.resource-card{padding:14px}.resource-card img{width:64px;height:92px}.resource-wide{padding:0 18px}}.credit{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--amber);font-weight:500;margin:2px 0 8px}.door .credit{margin:4px 0 6px}.protocol-detail{max-width:680px;margin:0 auto;padding:30px 0;border-bottom:1px solid var(--sand)}.protocol-detail h3{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--deep);line-height:1.2}.protocol-detail p,.protocol-detail li{color:var(--body);font-weight:300}.protocol-detail ul{margin:10px 0 0 20px}.protocol-detail .care{margin-top:12px;color:var(--slate);font-weight:400}.book-card{display:block}.book-card summary{display:flex;gap:18px;align-items:flex-start;cursor:pointer;list-style:none}.book-card summary::-webkit-details-marker{display:none}.book-toggle{color:var(--amber);font-weight:500;margin-top:8px;font-size:14.5px}.book-summary{margin-top:14px;border-top:1px solid var(--sand);padding-top:12px}.book-summary p{margin-top:8px}.book-summary b{color:var(--ink);font-weight:500}</style>
 <link rel="stylesheet" href="selah.css">
 </head>
-<body>
+<body class="selah-linked">
 
 <header class="selah-header"><div class="selah-header-inner"><a href="index.html"><img src="selah-logo.svg" alt="Selah Practice home" width="126" height="55"></a><nav aria-label="Main navigation"><a href="index.html#path">Start Here</a> <a href="selah-practices.html">Practices</a> <a href="selah-journal.html">Journal</a> <a href="selah-resources.html">Library</a> <a href="selah-arts.html">The Arts</a> <a href="selah-about.html">About</a></nav></div></header>
 
@@ -134,11 +136,11 @@ footer .small{margin-top:18px;font-size:13px;color:#8a755a}
     <div class="eyebrow">Podcasts</div>
     <h2>Listen and learn</h2>
     <div class="doors" style="margin-top:36px;">
-      <a class="door" href="https://www.hubermanlab.com/toolkit-for-sleep" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">podcast</span><span><h3>Huberman Lab — Toolkit for Sleep</h3><p class="credit">Andrew Huberman · Huberman Lab</p><p>Practical neuroscience for sleep, light, and nervous-system basics.</p></span><span class="go">→</span></a>
-      <a class="door" href="https://tim.blog/2022/09/07/dr-gabor-mate-myth-of-normal/" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">podcast</span><span><h3>Gabor Maté — The Myth of Normal</h3><p class="credit">The Tim Ferriss Show</p><p>Trauma, illness, anger, and finding the still voice within.</p></span><span class="go">→</span></a>
-      <a class="door" href="https://curtthompsonmd.com/" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">podcast</span><span><h3>Being Known Podcast</h3><p class="credit">Curt Thompson &amp; Pepper Sweeney</p><p>Neuroscience, story, and spiritual formation — becoming people who can be known.</p></span><span class="go">→</span></a>
-      <a class="door" href="https://podcasts.apple.com/us/podcast/the-place-we-find-ourselves/id1373926216" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">podcast</span><span><h3>The Place We Find Ourselves</h3><p class="credit">Adam Young</p><p>Story, trauma, attachment, and interpersonal neurobiology, engaged with kindness.</p></span><span class="go">→</span></a>
-      <a class="door" href="http://podcasts.apple.com/ca/podcast/the-emotionally-healthy-leader-podcast/id1064966935" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">podcast</span><span><h3>The Emotionally Healthy Leader Podcast</h3><p class="credit">Peter Scazzero</p><p>Emotional health and discipleship: slowing down, limits, and deeply changed people.</p></span><span class="go">→</span></a>
+      <a class="door" href="https://www.hubermanlab.com/toolkit-for-sleep" target="_blank" rel="noopener"><span class="script resource-kind">podcast</span><span><h3>Huberman Lab — Toolkit for Sleep</h3><p class="credit">Andrew Huberman · Huberman Lab</p><p>Practical neuroscience for sleep, light, and nervous-system basics.</p></span><span class="go">→</span></a>
+      <a class="door" href="https://tim.blog/2022/09/07/dr-gabor-mate-myth-of-normal/" target="_blank" rel="noopener"><span class="script resource-kind">podcast</span><span><h3>Gabor Maté — The Myth of Normal</h3><p class="credit">The Tim Ferriss Show</p><p>Trauma, illness, anger, and finding the still voice within.</p></span><span class="go">→</span></a>
+      <a class="door" href="https://curtthompsonmd.com/" target="_blank" rel="noopener"><span class="script resource-kind">podcast</span><span><h3>Being Known Podcast</h3><p class="credit">Curt Thompson &amp; Pepper Sweeney</p><p>Neuroscience, story, and spiritual formation — becoming people who can be known.</p></span><span class="go">→</span></a>
+      <a class="door" href="https://podcasts.apple.com/us/podcast/the-place-we-find-ourselves/id1373926216" target="_blank" rel="noopener"><span class="script resource-kind">podcast</span><span><h3>The Place We Find Ourselves</h3><p class="credit">Adam Young</p><p>Story, trauma, attachment, and interpersonal neurobiology, engaged with kindness.</p></span><span class="go">→</span></a>
+      <a class="door" href="http://podcasts.apple.com/ca/podcast/the-emotionally-healthy-leader-podcast/id1064966935" target="_blank" rel="noopener"><span class="script resource-kind">podcast</span><span><h3>The Emotionally Healthy Leader Podcast</h3><p class="credit">Peter Scazzero</p><p>Emotional health and discipleship: slowing down, limits, and deeply changed people.</p></span><span class="go">→</span></a>
     </div>
   </div>
 </section>
@@ -148,8 +150,8 @@ footer .small{margin-top:18px;font-size:13px;color:#8a755a}
     <div class="eyebrow">PNI &amp; Tests</div>
     <h2>Science to start with</h2>
     <div class="doors" style="margin-top:36px;">
-      <a class="door" href="selah-the-idea.html"><span class="script" style="font-size:22px;min-width:110px;">pni</span><span><h3>PNI — The Idea</h3><p class="credit">Selah Practice</p><p>Psychoneuroimmunology: where body, brain, immune system, and story meet.</p></span><span class="go">→</span></a>
-      <a class="door" href="https://www.acesaware.org/wp-content/uploads/2019/11/ACEs-Screener-Deidentified-English.pdf" target="_blank" rel="noopener"><span class="script" style="font-size:22px;min-width:110px;">ace test</span><span><h3>ACE Questionnaire</h3><p class="credit">ACEs Aware · CDC–Kaiser Permanente ACE Study</p><p>For education and conversation with a provider — not a label, not a verdict.</p></span><span class="go">→</span></a>
+      <a class="door" href="selah-the-idea.html"><span class="script resource-kind">pni</span><span><h3>PNI — The Idea</h3><p class="credit">Selah Practice</p><p>Psychoneuroimmunology: where body, brain, immune system, and story meet.</p></span><span class="go">→</span></a>
+      <a class="door" href="https://www.acesaware.org/wp-content/uploads/2019/11/ACEs-Screener-Deidentified-English.pdf" target="_blank" rel="noopener"><span class="script resource-kind">ace test</span><span><h3>ACE Questionnaire</h3><p class="credit">ACEs Aware · CDC–Kaiser Permanente ACE Study</p><p>For education and conversation with a provider — not a label, not a verdict.</p></span><span class="go">→</span></a>
     </div>
     <p style="text-align:center;margin-top:40px;"><a class="btn ghost" href="selah-resources.html">Back to the Library</a></p>
   </div>
@@ -161,7 +163,7 @@ footer .small{margin-top:18px;font-size:13px;color:#8a755a}
     <h2>Functional nutrition, by problem</h2>
     <p class="lede">One downloadable guide. Pick the problem in front of you — brain fog, gut trouble, energy crashes, wired nights, sick days, headache days — and start with one small change.</p>
     <div class="doors" style="margin-top:36px;">
-      <a class="door" href="selah-kitchen-protocols.pdf" download><span class="script" style="font-size:22px;min-width:110px;">pdf</span><span><h3>Selah Kitchen Protocols</h3><p class="credit">Selah Practice · Functional nutrition guide</p><p>Brain food · Gut health · Steady energy · Sleep &amp; the nervous system · Cold &amp; virus support · Headache days · Juices &amp; smoothies. Ten quiet pages to download and keep.</p></span><span class="go">↓</span></a>
+      <a class="door" href="selah-kitchen-protocols.pdf" download><span class="script resource-kind">pdf</span><span><h3>Selah Kitchen Protocols</h3><p class="credit">Selah Practice · Functional nutrition guide</p><p>Brain food · Gut health · Steady energy · Sleep &amp; the nervous system · Cold &amp; virus support · Headache days · Juices &amp; smoothies. Ten quiet pages to download and keep.</p></span><span class="go">↓</span></a>
     </div>
   </div>
 </section>

@@ -72,6 +72,13 @@ body.selah-new {
   gap: .4rem 1.5rem;
 }
 
+.selah-header nav {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  backdrop-filter: none;
+}
+
 .selah-header nav a, .selah-footer a {
   display: inline-block;
   color: inherit;
@@ -164,11 +171,99 @@ body.selah-new {
 .selah-illustrations img { border-radius: 14px; }
 
 @media (max-width: 700px) {
-  html { scroll-padding-top: 1rem; }
-  .selah-header { position: static; }
-  .selah-header-inner { flex-wrap: wrap; justify-content: center; gap: 10px; }
-  .selah-header nav { gap: .2rem .9rem; }
+  html { scroll-padding-top: 9rem; }
+
+  .selah-header {
+    padding: 6px 12px 8px;
+  }
+
+  .selah-header-inner {
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .selah-header img { height: 32px; }
+
+  .selah-header nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    max-width: 32rem;
+    gap: 2px 4px;
+  }
+
+  .selah-header nav a {
+    display: grid;
+    place-items: center;
+    min-height: 44px;
+    padding: 2px 4px;
+    border-radius: 8px;
+    text-align: center;
+  }
+
+  .selah-header nav a:hover,
+  .selah-header nav a[aria-current] {
+    background: var(--selah-cream);
+  }
   .selah-hero, .selah-illustrations { grid-template-columns: 1fr; }
   .selah-hero img { max-width: 24rem; }
   .selah-footer { padding-block: 44px; }
+}
+
+.selah-new .selah-about-hero { text-align: left; }
+.selah-about-hero img {
+  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+}
+
+/* Carry the same typography and paper palette onto the existing readings and tools. */
+body.selah-linked {
+  background-color: var(--selah-paper);
+  color: var(--selah-ink);
+  font-family: var(--selah-text);
+}
+
+.selah-linked .wrap h1,
+.selah-linked .wrap h2,
+.selah-linked .wrap h3 {
+  font-family: var(--selah-display);
+  font-weight: 500;
+}
+
+.selah-linked > .hero,
+.selah-linked > main > .hero {
+  padding: clamp(48px, 9vw, 88px) 24px clamp(32px, 7vw, 64px);
+  background: var(--selah-cream);
+  color: var(--selah-deep);
+}
+
+.selah-linked > .hero::before,
+.selah-linked > main > .hero::before {
+  background: none;
+}
+
+.selah-linked .hero h1 {
+  color: var(--selah-deep);
+  font: 500 clamp(36px, 5.5vw, 52px)/1.15 var(--selah-display);
+}
+
+.selah-linked .hero h1 em { color: var(--selah-amber); }
+.selah-linked .hero .eyebrow {
+  color: var(--selah-slate);
+  font: 400 30px/1.3 var(--selah-script);
+  letter-spacing: normal;
+  text-transform: none;
+}
+.selah-linked .hero .sub { color: var(--selah-body); }
+.selah-linked .hero .meta { color: var(--selah-body); }
+
+.selah-linked .series-nav a {
+  color: var(--selah-slate);
+  background: var(--selah-paper);
+  border-color: var(--selah-sand);
+  border-radius: 99px;
+  font: 500 14.5px/1.45 var(--selah-text);
+  letter-spacing: normal;
+  text-transform: none;
 }
