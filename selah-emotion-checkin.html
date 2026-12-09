@@ -7,7 +7,7 @@
 <meta name="description" content="A five-step emotion check-in in the Selah Practice way: grounding, naming, weight, triggers, voice, reflection.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&amp;family=DM+Sans:wght@300;400;500&amp;family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;1,300;1,400&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
 <style>
 :root{--ink:#1a1410;--deep:#1e1409;--deep2:#2d1f14;--mid:#3a2a18;--parchment:#f6f1e8;--cream:#faf7f1;--warm:#c9b99a;--amber:#b07d35;--rust:#8a3e22;--blush:#c4856a;--sage:#4e6349;--muted:#8a7b68;--border:#ddd3c0;}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -100,10 +100,19 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 .needline b{color:var(--rust);}
 
 </style>
-<link rel="stylesheet" href="selah.css">
 </head>
-<body class="selah-linked">
-<header class="selah-header"><div class="selah-header-inner"><a href="index.html"><img src="selah-logo.svg" alt="Selah Practice home" width="126" height="55"></a><nav aria-label="Main navigation"><a href="index.html#path">Start Here</a> <a href="selah-practices.html">Practices</a> <a href="selah-journal.html">Journal</a> <a href="selah-resources.html">Library</a> <a href="selah-arts.html">The Arts</a> <a href="selah-about.html">About</a></nav></div></header>
+<body>
+<nav>
+  <a class="brand" href="https://selahpractice.ca/">Selah Practice</a>
+  <div class="links">
+    <a href="https://selahpractice.ca/#what">Check-Up</a>
+    <a href="https://selahpractice.ca/#blog">Journal</a>
+    <a href="https://selahpractice.ca/#the-book">The Book</a>
+    <a href="https://selahpractice.ca/#resources">Resources</a>
+    <a href="https://selahpractice.ca/#about">About</a>
+    <a href="https://selahpractice.ca/#contact">Contact</a>
+  </div>
+</nav>
 
 <div class="tool">
   <span class="eyebrow">Selah Practice · Interactive Tool · Free</span>
@@ -112,7 +121,8 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
   <div class="progress" id="prog">Step 0 of 5 · Grounding</div>
 
   <div class="step on" id="s0">
-    <p>Take a moment to notice where you are. If following the circle feels comfortable, breathe in as it grows and out as it settles. You can also notice your feet on the floor or continue now.</p>
+    <div class="scripture">Be still, and know that I am God.<cite>Psalm 46:10</cite></div>
+    <p>The Hebrew word is <em>raphah</em> — let your hands drop. Before we name anything, we arrive. Breathe with the circle: in as it grows, out as it settles. Three rounds is enough.</p>
     <div class="breath-wrap"><div class="breath-circle"></div><div class="breath-word" id="bw">breathe in</div></div>
     <button class="tbtn" onclick="go(1)">I am here →</button>
   </div>
@@ -126,6 +136,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 
   <div class="step" id="s2">
     <h2>Step 2 — The weight of it</h2>
+    <div class="scripture">Cast all your anxiety on him because he cares for you.<cite>1 Peter 5:7</cite></div>
     <p>How heavy is it right now?</p>
     <input type="range" id="intensity" min="1" max="10" value="5">
     <p style="font-family:'DM Mono',monospace;font-size:9px;letter-spacing:2px;text-transform:uppercase;color:var(--muted);">Intensity: <span id="intVal">5</span> / 10</p>
@@ -143,6 +154,7 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
 
   <div class="step" id="s4">
     <h2>Step 4 — Let it speak</h2>
+    <div class="scripture">I pour out my complaint before him; I declare my trouble before him.<cite>Psalm 77:1 (paraphrased in the Selah reading)</cite></div>
     <p>Write it raw. Nobody reads this. It never leaves your browser.</p>
     <textarea id="freewrite" placeholder="If this feeling could talk, it would say…"></textarea>
     <p style="margin-top:20px;">And what do you need most right now?</p>
@@ -156,16 +168,13 @@ textarea{width:100%;min-height:130px;border:1px solid var(--border);background:#
     <div class="partline" id="partLine"></div>
     <div class="tech"><div class="t-tag" id="techTag"></div><h3 id="techTitle"></h3><ol id="techSteps"></ol></div>
     <div class="needline" id="needLine"></div>
-    <details id="faithReflection">
-      <summary>Optional Christian reflection and music</summary>
-      <div class="reminder"><p id="reminderText"></p><cite id="reminderCite"></cite></div>
+    <div class="reminder"><p id="reminderText"></p><cite id="reminderCite"></cite></div>
     <div class="song">
       <h3>Stay a while — press play</h3>
       <div class="song-sub">A song for this verse, to listen right here</div>
       <div class="vid"><iframe id="songFrame" src="about:blank" title="A song for this verse" loading="lazy" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       <p class="song-name" id="songName"></p>
-      </div>
-    </details>
+    </div>
     <p style="margin-top:26px;"><button class="tbtn ghost" onclick="go(0)">Start again</button></p>
   </div>
 </div>
@@ -203,8 +212,8 @@ var slider = document.getElementById('intensity');
 slider.oninput = function(){ document.getElementById('intVal').textContent = slider.value; };
 var CARE = {
 'Anxious': {part:'A protector part is scanning for danger and will not stand down. It is trying to keep you safe — it just does not know the danger has passed.', tech:'TIPP — Cold Water Reset', tag:'DBT · Nervous System Regulation', steps:['Fill a bowl with cold water and ice. Hold your breath and put your face in for 15–30 seconds — or hold a cold pack over your eyes and cheeks. This fires the dive reflex and drops your heart rate within a minute.','Then ground: 5 things you can see, 4 you can touch, 3 you can hear, 2 you can smell, 1 you can taste. Slowly. Out loud if you can.','Name it to the part: “You are trying to protect me. We are safe in this room.”'], verse:'When anxiety was great within me, your consolation brought me joy.', cite:'Psalm 94:19', yt:'fjwefyT4_80', song:'Trust In You', artist:'Anthony Brown & group therAPy', note:'You did not create me to worry. You did not create me to fear.'},
-'Sad': {part:'Sadness is not a malfunction. In IFS terms, an exile is close to the surface — a young, tender part that has been carrying this a long time and is finally being heard.', tech:'Behavioural Activation + Self-Compassion Break', tag:'CBT · Self-Compassion', steps:['Do not wait to feel like it. Pick ONE small thing that used to matter — a song, sunlight, a shower, a short walk — and do it badly, for five minutes. Motivation follows action, not the other way round.','Self-compassion break, hand on chest: “This is a moment of suffering. Suffering is part of life. May I be kind to myself in this moment.”','If the tears come, let them. Crying completes a stress cycle — it is physiology, not weakness.'], verse:'Why, my soul, are you downcast? Put your hope in God, for I will yet praise him.', cite:'Psalm 42:11', yt:'gYR0xP1j4PY', song:'Rescue', artist:'Lauren Daigle', note:'You are not hidden. There has never been a moment you were forgotten.'},
-'Angry': {part:'Anger is usually a bodyguard. A protector part is standing in front of something softer — hurt, grief, or a boundary that got crossed. Respect the guard; then ask what it is guarding.', tech:'Discharge First, Words Second', tag:'DBT TIPP · Somatic', steps:['Body before conversation. Cold water on the face, or press your palms hard into a wall for 30 seconds, or walk fast for ten minutes. Get the adrenaline out of your muscles before it comes out of your mouth.','Paced breathing: in for 4, out for 6–8, for two minutes. The long exhale is the brake pedal.','Only then: write the unsent letter — everything, unfiltered. Close the book on it for 24 hours before you decide what, if anything, gets said.'], verse:'Be angry and do not sin; ponder in your own hearts on your beds, and be silent. Selah.', cite:'Psalm 4:4', yt:'YNqo4Un2uZI', song:'It Is Well', artist:'Kristene DiMarco · Bethel Music', note:'Through it all, my eyes are on You. Through it all, it is well.'},
+'Sad': {part:'Sadness is not a malfunction. In IFS terms, an exile is close to the surface — a young, tender part that has been carrying this a long time and is finally being heard.', tech:'Behavioural Activation + Self-Compassion Break', tag:'CBT · Self-Compassion', steps:['Do not wait to feel like it. Pick ONE small thing that used to matter — a song, sunlight, a shower, a short walk — and do it badly, for five minutes. Motivation follows action, not the other way round.','Self-compassion break, hand on chest: “This is a moment of suffering. Suffering is part of life. May I be kind to myself in this moment.”','If the tears come, let them. Crying completes a stress cycle — it is physiology, not weakness.'], verse:'Why, my soul, are you downcast? Put your hope in God, for I will yet praise him.', cite:'Psalm 42:11', yt:'gYR0xP1j4PY', song:'Rescue', artist:'Lauren Daigle', note:'You are not hidden. There has never been a moment you were forgotten.', yt2:'jJXbHGD1a4A', song2:"I'm Sorry", artist2:'Zauntee', note2:'For the apology you never got and the sadness underneath it — you matter, and you are not alone in this.'},
+'Angry': {part:'Anger is usually a bodyguard. A protector part is standing in front of something softer — hurt, grief, or a boundary that got crossed. Respect the guard; then ask what it is guarding.', tech:'Discharge First, Words Second', tag:'DBT TIPP · Somatic', steps:['Body before conversation. Cold water on the face, or press your palms hard into a wall for 30 seconds, or walk fast for ten minutes. Get the adrenaline out of your muscles before it comes out of your mouth.','Paced breathing: in for 4, out for 6–8, for two minutes. The long exhale is the brake pedal.','Only then: write the unsent letter — everything, unfiltered. Close the book on it for 24 hours before you decide what, if anything, gets said.'], verse:'Be angry and do not sin; ponder in your own hearts on your beds, and be silent. Selah.', cite:'Psalm 4:4', yt:'YNqo4Un2uZI', song:'It Is Well', artist:'Kristene DiMarco · Bethel Music', note:'Through it all, my eyes are on You. Through it all, it is well.', yt2:'jJXbHGD1a4A', song2:"I'm Sorry", artist2:'Zauntee', note2:'Under the anger there may be hurt that never got an apology. Let this say it plainly: what happened to you mattered.'},
 'Ashamed': {part:'Shame says “I am bad,” where guilt says “I did something bad.” In IFS language an exile is buried under a firefighter of hiding. Hiding is what keeps shame alive — it cannot survive being spoken to a safe person.', tech:'Opposite Action — Out of Hiding', tag:'IFS · Shame Resilience', steps:['Say the thing out loud — to God first, in the exact words, no editing. He already sees it; covering is what costs you.','Then tell ONE safe person the plain version. Shame loses most of its power in the first sixty seconds of being witnessed without flinching.','Self-compassion, hand on heart: “I am not the worst thing I have done. I am a person who is loved in the middle of it.”'], verse:'He will quiet you by his love; he will exult over you with loud singing.', cite:'Zephaniah 3:17', yt:'XFkDqQtfs0w', song:'Out of Hiding', artist:'Steffany Gretzinger', note:'Come out of hiding — you are safe here with Me. There is no need to cover what I already see.', yt2:'jJXbHGD1a4A', song2:"I'm Sorry", artist2:'Zauntee', note2:'An apology for what was done to you — and a voice saying you matter and you are not worthless, out loud, until the shame loosens.'},
 'Numb': {part:'Numbness is not emptiness — it is protection. A part of you turned the volume down because, at some point, feeling everything was too much. Thank it before you ask it to loosen its grip.', tech:'Sensation Re-Entry', tag:'IFS · Somatic', steps:['Go strong, not subtle: hold an ice cube, bite a lemon wedge, run cold water over your wrists, press your feet hard into the floor. Numb systems need a clear signal, not a whisper.','Ask inside, gently: “What are you afraid would happen if I felt this?” Do not argue with the answer. Write it down.','Micro-dose feeling: 60 seconds of one song, one flavour, one memory. Then stop. You are teaching the system that feeling is survivable in small doses.'], verse:'Awake, my glory! Awake, O harp and lyre! I will awake the dawn.', cite:'Psalm 57:8', yt:'FYVtW3FYQUI', song:'Awake My Soul', artist:'Hillsong Worship', note:'Awake my soul and sing — sing His praise aloud.'},
 'Overwhelmed': {part:'Overwhelm is a capacity signal, not a character flaw. Too many parts are shouting for the microphone at once. The work is not to try harder — it is to give the system one voice at a time.', tech:'STOP + One-Thing Shredding', tag:'DBT · Nervous System', steps:['STOP: Stop. Take a breath. Observe — feet on the floor, name where you are and what day it is. Proceed with ONE thing.','Brain-dump everything onto paper. Then circle only the one that matters in the next two hours. The rest goes on the list, out of your body.','Do that one thing in a two-minute version. Shrinking the task is not cheating — it is how a flooded nervous system restarts.'], verse:'When my heart is overwhelmed, lead me to the rock that is higher than I.', cite:'Psalm 61:2', yt:'8HznXBBCdBE', song:"Into the Sea (It's Gonna Be Ok)", artist:'Tasha Layton', note:'Though the ground beneath might crumble and give way — I can hear my Father singing over me.'},
@@ -235,7 +244,7 @@ function finish(){
   var line1 = 'You are feeling ' + (state.emotion ? state.emotion.toLowerCase() : 'something unnamed') + ', at about ' + inten + ' out of 10' + (state.duration ? ', and it has been with you: ' + state.duration.toLowerCase() : '') + '.';
   var line2 = state.triggers.length ? 'It seems to be touching: ' + state.triggers.join(', ').toLowerCase() + '.' : 'It arrived without a clear reason. That happens too, and it still counts.';
   var line3 = state.need ? 'What you need most right now: ' + state.need.toLowerCase() + '. That is a legitimate need. Let it be one.' : 'You are not sure what you need yet. Naming the feeling was the first kindness.';
-  var intenNote = inten >= 8 ? 'This is a heavy one — you might reach out to someone you trust. If you are thinking about suicide, you can call or text 988 in Canada or the US. If you cannot stay safe, call emergency services.' : (inten >= 5 ? 'This is significant, not small. Treat it that way.' : 'This one is quieter. Quiet feelings deserve a seat too.');
+  var intenNote = inten >= 8 ? 'This is a heavy one — body first: cold water on your face before anything else. Please do not carry it alone today — reach for a person, and if it ever feels unsafe, call or text 988 (Canada & US).' : (inten >= 5 ? 'This is significant, not small. Treat it that way.' : 'This one is quieter. Quiet feelings deserve a seat too.');
   document.getElementById('summary').innerHTML = '<p>' + line1 + '</p><p>' + line2 + '</p><p>' + line3 + '</p><p><em>' + intenNote + '</em></p>';
   var c = CARE[state.emotion] || CARE['Sad'];
   document.getElementById('partLine').textContent = c.part;
@@ -245,15 +254,7 @@ function finish(){
   document.getElementById('needLine').innerHTML = NEEDLINES[state.need] || '';
   document.getElementById('reminderText').textContent = c.verse;
   document.getElementById('reminderCite').textContent = c.cite;
-  var reflection = document.getElementById('faithReflection');
-  var songFrame = document.getElementById('songFrame');
-  reflection.open = false;
-  songFrame.src = 'about:blank';
-  reflection.ontoggle = function () {
-    if (reflection.open && songFrame.getAttribute('src') === 'about:blank') {
-      songFrame.src = 'https://www.youtube.com/embed/' + c.yt;
-    }
-  };
+  document.getElementById('songFrame').src = 'https://www.youtube.com/embed/' + c.yt;
   document.getElementById('songFrame').title = c.song + ' — ' + c.artist;
   var sn = document.getElementById('songName');
   sn.innerHTML = '<b>' + c.song + '</b> — ' + c.artist + '. ' + c.note;
@@ -274,6 +275,18 @@ function finish(){
 })();
 </script>
 
-<footer class="selah-footer"><img src="selah-logo-dark.svg" alt="Selah Practice" width="148" height="64"><div><a href="index.html#join">The Selah Letter</a> <a href="selah-crisis-checkin.html">Get urgent help</a> <a href="selah-studio-store.html">Selah Studio</a> <a href="mailto:hello@selahpractice.ca">Contact</a> <a href="selah-privacy-policy.html">Privacy</a></div><p>Selah Practice · Winnipeg, Manitoba · Educational and creative work by Peniel Eshetu.</p></footer>
+<footer>
+  <div class="logo">Selah Practice</div>
+  <div class="fl">
+    <a href="https://selahpractice.ca/">Home</a>
+    <a href="https://selahpractice.ca/#blog">Journal</a>
+    <a href="https://selahpractice.ca/selah-childrens-book.html">The Book</a>
+    <a href="https://selahpractice.ca/#contact">Contact</a>
+    <a href="https://www.instagram.com/selahpractice_/" target="_blank" rel="noopener">Instagram</a>
+    <a href="https://payhip.com/selahstudio" target="_blank" rel="noopener">Selah Studio</a>
+    <a href="https://selahpractice.ca/selah-privacy-policy.html">Privacy Policy</a>
+  </div>
+  <div class="cp">© 2026 Selah Practice · Winnipeg · Every crack tells a story</div>
+</footer>
 </body>
 </html>
