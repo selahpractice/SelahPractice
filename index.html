@@ -139,12 +139,25 @@ img{max-width:100%}
 @media(max-width:900px){.hero-figure{order:-1}.hero-figure .hero-img{order:0;min-height:260px}.hero-caption{padding:8px 20px 4px;font-size:15px}}
 @media(min-width:901px){.hero-figure{align-self:stretch}.hero-figure .hero-img{height:auto;max-height:560px}}
 </style>
+
+<style>
+/* Header full-width fix 2026-12-16 */
+header,header.site{width:100%}
+header .nav{width:100%;max-width:1400px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:nowrap;box-sizing:border-box}
+header .wordmark,header .tagline{flex:0 0 auto}
+header nav.links{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:30px;white-space:nowrap}
+@media(max-width:900px){
+ header .nav{padding:12px 20px;gap:16px;flex-wrap:wrap;justify-content:space-between}
+ header nav.links{display:none;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:4px;white-space:normal}
+ header nav.links.open{display:flex}
+}
+</style>
 </head>
 <body>
 <header>
   <div class="nav">
     <a class="wordmark" href="index.html"><span class="script">Selah</span><span class="sub">PRACTICE</span></a>
-    <div class="tagline">The science of being met. The God who heals.<small>BODY · MIND · SOUL · SPIRIT</small></a>
+    <div class="tagline">The science of being met. The God who heals.<small>BODY · MIND · SOUL · SPIRIT</small></div>
     <button class="menu-btn" type="button" aria-expanded="false" aria-label="Open menu" onclick="var n=this.parentNode.querySelector('nav');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button>
     <nav class="links">
       <a class="active" href="index.html">Home</a>

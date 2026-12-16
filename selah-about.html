@@ -96,6 +96,19 @@ img{max-width:100%}
 .photo-flow.crisp-writing{max-width:295px}
 .photo-flow.crisp-piano{max-width:360px}
 </style>
+
+<style>
+/* Header full-width fix 2026-12-16 */
+header,header.site{width:100%}
+header .nav{width:100%;max-width:1400px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:nowrap;box-sizing:border-box}
+header .wordmark,header .tagline{flex:0 0 auto}
+header nav.links{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:30px;white-space:nowrap}
+@media(max-width:900px){
+ header .nav{padding:12px 20px;gap:16px;flex-wrap:wrap;justify-content:space-between}
+ header nav.links{display:none;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:4px;white-space:normal}
+ header nav.links.open{display:flex}
+}
+</style>
 </head>
 <body>
 

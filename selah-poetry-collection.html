@@ -73,9 +73,23 @@ nav.links a.pill{background:#8a4b57;color:#fff;padding:10px 22px;border-radius:9
 <style>/* crisp caps 2026-12-16: native-size display, no upscale >1.1x */
 .photo-flow{max-width:300px}
 </style>
+
+<style>
+/* Header full-width fix 2026-12-16 */
+header,header.site{width:100%}
+header .nav{width:100%;max-width:1400px;margin:0 auto;padding:16px 32px;display:flex;align-items:center;justify-content:space-between;gap:34px;flex-wrap:nowrap;box-sizing:border-box}
+header .wordmark,header .tagline{flex:0 0 auto}
+header nav.links{margin-left:auto;flex:0 0 auto;display:flex;align-items:center;gap:30px;white-space:nowrap}
+@media(max-width:900px){
+ header .nav{padding:12px 20px;gap:16px;flex-wrap:wrap;justify-content:space-between}
+ header nav.links{display:none;width:100%;margin-left:0;flex-direction:column;align-items:stretch;gap:4px;white-space:normal}
+ header nav.links.open{display:flex}
+}
+header .tagline{border-left:1px solid #e8cfc4;padding-left:22px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;line-height:1.35;color:#4a2c2a}header .tagline small{display:block;font-family:'DM Sans',sans-serif;font-style:normal;letter-spacing:.28em;font-size:9.5px;color:#7d5a55;margin-top:3px}@media(max-width:900px){header .tagline{display:none}}
+</style>
 </head>
 <body>
-<header class="site"><div class="nav"><a class="wordmark" href="index.html"><span class="script">Selah</span><span class="sub">PRACTICE</span></a><button class="menu-btn" type="button" aria-expanded="false" onclick="var n=this.parentNode.querySelector('nav.links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button><nav class="links"><a href="index.html">Home</a><a href="selah-about.html">About</a><a href="selah-resources.html">Library</a><a href="selah-journal.html">Journal</a><a href="selah-studio-store.html">Studio</a><a class="pill" href="mailto:hello@selahpractice.ca">Contact</a></nav></div></header>
+<header class="site"><div class="nav"><a class="wordmark" href="index.html"><span class="script">Selah</span><span class="sub">PRACTICE</span></a><div class="tagline">The science of being met. The God who heals.<small>BODY · MIND · SOUL · SPIRIT</small></div><button class="menu-btn" type="button" aria-expanded="false" onclick="var n=this.parentNode.querySelector('nav.links');var o=n.classList.toggle('open');this.setAttribute('aria-expanded',o);this.textContent=o?'Close':'Menu'">Menu</button><nav class="links"><a href="index.html">Home</a><a href="selah-about.html">About</a><a href="selah-resources.html">Library</a><a href="selah-journal.html">Journal</a><a href="selah-studio-store.html">Studio</a><a class="pill" href="mailto:hello@selahpractice.ca">Contact</a></nav></div></header>
 
 <section class="hero"><div class="in">
   <span class="eyebrow">Selah Practice · Poetry</span>
