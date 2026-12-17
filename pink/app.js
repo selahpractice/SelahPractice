@@ -5,8 +5,11 @@ const entry=key=>catalogue.find(v=>v.key===key);
 const escapeText=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
 const normal=value=>value.normalize('NFKD').toLowerCase().replace(/['’]/g,'').replace(/[^a-z0-9\u1200-\u137f]+/g,' ').trim();
 const labels={body:'Body & stress',self:'Your inner life',faith:'Faith & meaning',relationships:'Relationships'};
+const needLabels={"overwhelm":"When everything feels like too much","bodycare":"Living in a tired body","patterns":"Understanding why I react this way","connection":"Loving without losing myself","faithlife":"Faith in difficult seasons","aliveness":"Finding my way back to life","recoverylife":"Recovery, urges and starting again"};
+const intentLabels={understand:"Understand what is happening",try:"Find something I can try",words:"Find words for what I need",company:"Feel less alone",listen:"Listen or experience something"};
+const capacityLabels={brief:"A minute or two",few:"A few minutes",deep:"Something to explore slowly"};
 const formats={guides:'Guides',practices:'Practices',articles:'Articles',letters:'Letters',arts:'The Arts',more:'Books & more'};
-const alphabet=Object.fromEntries(catalogue.map(a=>[a.key,normal([a.title,a.full,a.category,a.desc,a.label,a.tags,a.pic==='bloom'?'kintsugi gold':'',a.key==='poetry'?'ያለ ልፋት ዋጋ':'',a.key==='guide-regulate'?'regulation regulating anxiety grounding':'',a.key==='guide-met'?'listening presence attunement':'',a.key==='guide-sleep'?'insomnia waking':'',a.key==='wonder'?'endurance burnout':'',a.key==='healer'?'burnout compassion fatigue':'',a.key==='identity'?'peniel eshetu penny chronic illness adhd':'',a.key==='recovery'?'addiction recovery relapse prevention':'',a.key==='guide-boundaries'?'boundary':'',a.topics.map(t=>labels[t]).join(' ')].join(' '))]));
+const alphabet=Object.fromEntries(catalogue.map(a=>[a.key,normal([a.title,a.full,a.category,a.subtitle,a.desc,a.label,a.tags,(a.needs||[]).map(n=>needLabels[n]).join(' '),a.pic==='bloom'?'kintsugi gold':'',a.key==='poetry'?'ያለ ልፋት ዋጋ':'',a.key==='guide-regulate'?'regulation regulating anxiety grounding':'',a.key==='guide-met'?'listening presence attunement':'',a.key==='guide-sleep'?'insomnia waking':'',a.key==='wonder'?'endurance burnout':'',a.key==='healer'?'burnout compassion fatigue':'',a.key==='identity'?'peniel eshetu penny chronic illness adhd':'',a.key==='recovery'?'addiction recovery relapse prevention':'',a.key==='guide-boundaries'?'boundary':'',a.topics.map(t=>labels[t]).join(' ')].join(' '))]));
 function match(list,query) {
  const terms=normal(query).split(' ').filter(Boolean);
  if(!terms.length) return list;
@@ -14,9 +17,9 @@ function match(list,query) {
  return list.filter(a=>terms.every(term=>alphabet[a.key].includes(term))).sort((a,b)=>rank(b)-rank(a));
 }
 function itemHTML(a,compact=false) {
- const badge=a.group?a.label:({Guides:'Guide',Practices:'Practice'}[a.category]||a.category);
+ const badge=a.group?a.label:({Guides:'Guide',Practices:'Practice','The Arts':'Creative reflection'}[a.category]||a.category);
  const info=[badge,a.outside || a.time || (a.pdf?'PDF':'')].filter(Boolean);
- return '<a class="'+(compact?'match':'result')+'" href="'+escapeText(a.url)+'" '+(a.outside||a.url.endsWith('.pdf')?'target="_blank" rel="noopener noreferrer"':'')+'><div class="art"><img src="'+a.image+'" loading="lazy" alt=""></div><div class="result-copy"><div class="meta">'+info.map(escapeText).join(' <span>·</span> ')+'</div><h2>'+escapeText(a.title)+'</h2>'+(compact?'':'<p>'+escapeText(a.desc)+'</p>')+'</div></a>';
+ return '<a class="'+(compact?'match':'result')+'" href="'+escapeText(a.url)+'" '+(a.outside||a.url.endsWith('.pdf')?'target="_blank" rel="noopener noreferrer"':'')+'><div class="art"><img src="'+a.image+'" loading="lazy" alt=""></div><div class="result-copy"><div class="meta">'+info.map(escapeText).join(' <span>·</span> ')+'</div><h2>'+escapeText(a.title)+'</h2>'+(a.subtitle?'<p class="resource-subtitle">'+escapeText(a.subtitle)+'</p>':'')+'<p>'+escapeText(a.desc)+'</p>'+'</div></a>';
 }
 const menu=one('.menu');
 function toggleMenu(open) {
@@ -44,49 +47,50 @@ modal.addEventListener('click',e=>{if(e.target===modal){
 }});
 one('.dismiss').onclick=()=>modal.close();
 modal.addEventListener('close',()=>body.replaceChildren());
-const routes={
- body:{
-  practical:['guide-regulate','guide-sleep','pause'],
-  personal:['biology','holding','identity'],
-  spiritual:['sleep','worship','still']},
- self:{
-  practical:['feeling','voice','plan'],
-  personal:['wonder','strength','gentle'],
-  spiritual:['gold','yet','enough']},
- faith:{
-  practical:['still','guide-met','checkup'],
-  personal:['silent','worship','jacob'],
-  spiritual:['stop','seen','shepherd']},
- relationships:{
-  practical:['guide-boundaries','guide-met','guide-rooted'],
-  personal:['healer','wonder','gentle'],
-  spiritual:['guide-met','seen','enough']}
+const situations={
+ overwhelm:{label:"Everything feels like too much",line:"You can begin with what is happening, even if you do not have words for all of it.",choices:{"Racing thoughts or everything feels loud":["guide-regulate","pause","feeling"],"I have gone quiet or numb":["feeling","guide-regulate","pause"],"I might react before I can think":["plan","voice","feeling"]}},
+ bodycare:{label:"My body needs care",line:"Your physical needs deserve attention, including when you have little energy to meet them.",choices:{"I am tired but cannot switch off":["guide-sleep","pause","sleep"],"I am hungry but nothing sounds good":["guide-nutrition","in","checkup"],"I am trying to understand stress and my body":["biology","holding","checkup"]}},
+ patterns:{label:"I don't understand why I react this way",line:"There is room to explore your reactions without immediately judging them.",choices:{"I read into silence or try to keep the peace":["guide-rooted","voice","guide-boundaries"],"My inner critic will not stop":["voice","resist","guide-rooted"],"I do not know who I am outside survival":["wonder","alive-identity","strength"]}},
+ connection:{label:"I need help with a relationship",line:"Connection can make room for your needs as well as someone else's.",choices:{"I said yes when I wanted to say no":["guide-boundaries","guide-rooted","plan"],"Someone I care about is hurting":["guide-met","seen","healer"],"I feel alone or afraid to ask for help":["guide-met","guide-rooted","wonder"]}},
+ faithlife:{label:"My faith feels different lately",line:"There is room for questions, disappointment and honesty in your spiritual life.",choices:{"Prayer or worship feels distant":["still","worship","silent"],"I am waiting for something to change":["wait","yet","silent"],"I need space for disappointment":["silent","still","valley"]}},
+ aliveness:{label:"I'm exhausted from always being strong",line:"There can be more to life than what you have learned to endure.",choices:{"I miss the person I used to be":["wonder","alive-identity","gentle"],"I want to feel something beautiful":["alive-beauty","alive-music","music","spoken"],"Hope itself feels exhausting":["alive-hope","rise","strength","story-deeply-discouraged"]}},
+ recoverylife:{label:"I'm navigating an urge or setback",line:"This moment can be acknowledged without reducing your whole story to it.",choices:{"I want relief and need someone":["recovery","plan"],"I feel ashamed to reach out":["recovery","voice"],"I want to reconnect with my support plan":["recovery","plan"]}}
 };
-const styles={practical:'Something I can try',personal:'An essay to sit with',spiritual:'A reflection rooted in faith'};
-function choiceList(items,selected) {
- return '<div class="choices">'+Object.entries(items).map(([value,text])=>'<button data-choice="'+value+'" '+(selected===value?'aria-pressed="true"':'')+'>'+escapeText(text)+'</button>').join('')+'</div>';
+function choiceList(items,selected){return '<div class="choices">'+Object.entries(items).map(([value,label])=>'<button type="button" data-choice="'+escapeText(value)+'" '+(selected===value?'aria-pressed="true"':'')+'>'+escapeText(label)+'</button>').join('')+'</div>'}
+function recommend(need,situation,intent,capacity){
+ const direct=situations[need].choices[situation]||[];
+ const pool=catalogue.filter(a=>!a.reviewOnly&&(direct.includes(a.key)||(a.needs||[]).includes(need)));
+ const score=a=>(direct.includes(a.key)?28-direct.indexOf(a.key)*3:0)+(a.intent.includes(intent)?14:0)+(a.capacity===capacity?9:0)+(capacity==='brief'&&a.capacity==='deep'?-22:0);
+ const matches=pool.filter(a=>a.intent.includes(intent)&&(capacity!=='brief'||a.capacity==='brief'));
+ const ranked=(matches.length?matches:pool).sort((a,b)=>score(b)-score(a));
+ if(need==='recoverylife'){const r=entry('recovery');return [r,...ranked.filter(a=>a.key!==r.key)].slice(0,capacity==='brief'?1:3)}
+ return ranked.slice(0,capacity==='brief'?1:3);
 }
-function step(topic='',style='',previous='') {
- const stage=style?3:topic?2:1;
- const title=['What would you like to explore?','What would feel helpful today?','A place to begin'][stage-1];
- let html='<div class="guided"><div class="eyebrow">Guided exploration'+(stage<3?' &nbsp; · &nbsp; '+stage+' of 2':'')+'</div><h2 id="dialog-title" tabindex="-1">'+title+'</h2>';
- if(!topic){
-  html+='<p>Choose what’s on your mind. You can always come back to the others.</p>'+choiceList(labels,previous)+'<p class="hint">Your choices stay in this window.</p>';
- }else if(!style){
-  html+='<p>'+escapeText(labels[topic])+'</p>'+choiceList(styles,previous);
- }else{
-  const list=routes[topic][style].map(entry);
-  html+='<p>'+escapeText(labels[topic])+' · '+escapeText(styles[style])+'</p><div class="suggestions">'+list.map(a=>itemHTML(a,true)).join('')+'</div><a class="textlink" href="selah-resources.html?topic='+topic+'">Browse this topic</a>';
+function step(state={},stage=0){
+ const {need,situation,intent,capacity}=state;
+ const titles=["What feels closest to your experience?","What is happening today?","What would feel helpful?","How much room do you have?","A place to begin"];
+ let html='<div class="guided"><div class="eyebrow">The Selah Check-In'+(stage<4?' · '+(stage+1)+' of 4':'')+'</div><h2 id="dialog-title" tabindex="-1">'+titles[stage]+'</h2>';
+ if(stage===0) html+='<p>Choose the experience that sounds closest. You can change your mind at any point.</p>'+choiceList(Object.fromEntries(Object.entries(situations).map(([k,v])=>[k,v.label])),need);
+ if(stage===1) html+='<p>'+escapeText(situations[need].line)+'</p>'+choiceList(Object.fromEntries(Object.keys(situations[need].choices).map(k=>[k,k])),situation);
+ if(stage===2) html+=choiceList(intentLabels,intent);
+ if(stage===3) html+=choiceList(capacityLabels,capacity);
+ if(stage===4){
+  const list=recommend(need,situation,intent,capacity);
+  html+='<p>'+escapeText(situations[need].line)+'</p>';
+  if(need==='recoverylife')html+='<p><strong>If you may be in immediate danger or at risk of overdose, seek emergency or in-person help now.</strong> This prototype is not treatment or crisis support.</p>';
+  html+='<p class="hint">Based on the situation, kind of support and time you selected. You can skip any suggestion.</p><div class="suggestions">'+list.map((a,i)=>'<div><p class="eyebrow">'+(i===0?'Start here':'Explore further')+'</p>'+itemHTML(a,true)+'</div>').join('')+'</div><a class="textlink" href="selah-resources.html?need='+need+'">Browse this need</a>';
  }
- if(topic)html+='<div class="step-nav"><button class="textlink" data-back>Back</button>'+(style?'<button class="textlink" data-again>Start over</button>':'')+'</div>';
+ html+='<p class="hint">Educational navigation only. No diagnosis or score. Your choices stay in this window.</p><p><a class="textlink" href="https://selahpractice.ca/selah-crisis-checkin.html">Get urgent help</a></p>';
+ if(stage>0)html+='<div class="step-nav"><button class="textlink" data-back>Back</button>'+(stage===4?'<button class="textlink" data-again>Start over</button>':'')+'</div>';
  showDialog(html+'</div>');
- many('[data-choice]',body).forEach(button=>button.onclick=()=>topic?step(topic,button.dataset.choice):step(button.dataset.choice));
- if(topic)one('[data-back]',body).onclick=()=>style?step(topic,'',style):step('','',topic);
- if(style)one('[data-again]',body).onclick=()=>step();
+ const fields=['need','situation','intent','capacity'];
+ many('[data-choice]',body).forEach(b=>b.onclick=()=>{const next={...state,[fields[stage]]:b.dataset.choice};if(stage===0)delete next.situation;step(next,stage+1)});
+ if(stage>0)one('[data-back]',body).onclick=()=>step(state,stage-1);
+ if(stage===4)one('[data-again]',body).onclick=()=>step();
 }
 many('[data-guide]').forEach(button=>button.onclick=()=>step());
 function searchDialog(){
- showDialog('<div class="site-search"><h2 id="dialog-title">Search Selah</h2><form action="selah-resources.html" role="search"><label class="query"><input name="q" type="search" autocomplete="off" aria-label="Search Selah" id="find" placeholder="Try sleep, boundaries or prayer"></label></form><div class="hint" role="status"></div><div id="hits"></div><a id="fullsearch" class="textlink">Browse the library</a></div>','#find');
+ showDialog('<div class="site-search"><h2 id="dialog-title">Search Selah</h2><form action="selah-resources.html" role="search"><label class="query"><input name="q" type="search" autocomplete="off" aria-label="Search Selah" id="find" placeholder="Try people pleasing, exhausted or prayer"></label></form><div class="hint" role="status"></div><div id="hits"></div><a id="fullsearch" class="textlink">Browse the library</a></div>','#find');
  const field=one('#find'), all=one('#fullsearch');
  function update(){
   const q=field.value.trim();
@@ -107,14 +111,16 @@ if(directory){
  const u=new URL(location.href);
  let chosen=buttons.some(b=>b.dataset.filter===u.searchParams.get(key))?u.searchParams.get(key):'all';
  field.value=u.searchParams.get('q')||'';
- topic.value=Object.hasOwn(labels,u.searchParams.get('topic'))?u.searchParams.get('topic'):'';
+ const requestedNeed=u.searchParams.get('need'); const legacyTopic=u.searchParams.get('topic');
+ topic.value=Object.hasOwn(needLabels,requestedNeed)?requestedNeed:(Object.hasOwn(labels,legacyTopic)?legacyTopic:'');
+ if(legacyTopic&&!topic.value&&Object.hasOwn(labels,legacyTopic)){const opt=document.createElement('option');opt.value=legacyTopic;opt.textContent=labels[legacyTopic];topic.append(opt);topic.value=legacyTopic;}
  let limit=Math.min(catalogue.length,Math.max(9,Number(u.searchParams.get('show'))||9));
  const source=journal?catalogue.filter(a=>a.group):catalogue;
  const originalOrder=['wonder','biology','holding','wastes','strength','gentle','dark','wait','first','valley','source','jacob','worship','trust','selah','silent','identity','healer','welcome','stop','seen','shepherd','cast','sleep','yet','gold','enough'];
  const featured=['wonder','silent','gold','biology','wait','identity','worship','gentle','trust'];
  function refresh(expand=false){
   const q=field.value.trim();
-  const filtered=source.filter(a=>(chosen==='all'||(journal?a.group===chosen:a.category===formats[chosen]))&&(!topic.value||a.topics.includes(topic.value)));
+  const filtered=source.filter(a=>(chosen==='all'||(journal?a.group===chosen:a.category===formats[chosen]))&&(!topic.value||(Object.hasOwn(needLabels,topic.value)?a.needs.includes(topic.value):a.topics.includes(topic.value))));
   if(journal){
    const seq=chosen==='all'?[...new Set([...featured,...originalOrder])]:originalOrder;
    filtered.sort((a,b)=>seq.indexOf(a.key)-seq.indexOf(b.key));
@@ -131,7 +137,7 @@ if(directory){
   if(expand)results.children[limit-9]?.focus();
   const state=new URLSearchParams();
   if(chosen!=='all')state.set(key,chosen);
-  if(topic.value)state.set('topic',topic.value);
+  if(topic.value)state.set(Object.hasOwn(needLabels,topic.value)?'need':'topic',topic.value);
   if(q)state.set('q',q);
   if(limit>9)state.set('show',limit);
   const url=location.pathname+(state.size?'?'+state:'');
