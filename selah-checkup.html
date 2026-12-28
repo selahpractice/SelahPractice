@@ -2523,7 +2523,7 @@ function closeCheckup() {
         '<div class="email-gate">',
         '<div class="eg-icon">*</div>',
         '<div class="eg-title">Your assessment is ready.</div>',
-        '<div class="eg-sub">Enter your email to receive your full integrative protocol, PNI layer, and personalised recommendations.</div>',
+        '<div class="eg-sub">Enter your email and we will send a welcome note with your Selah Word, terrain, gentle next steps, and a link to open and save your assessment as a PDF.</div>',
         '<div class="eg-form">',
         '<input type="email" id="eg-email" class="eg-input" placeholder="your@email.com">',
         '<button class="eg-btn" onclick="unlockResults()">Receive My Results</button>',
@@ -2552,14 +2552,53 @@ function closeCheckup() {
       email.placeholder = 'Please enter a valid email';
       return;
     }
-    // Send the email to Selah Practice (FormSubmit) and keep it for results.
     var userEmail = email.value.trim();
     window._checkupEmail = userEmail;
     try {
+      var pr = window._pendingResult || {}, r = pr.result || {};
+      var flow = r.flowchart || [];
+      var node = function(re){ var n = flow.filter(function(x){return re.test(x.text||'')})[0]; return n ? n.text : ''; };
+      var terrain = node(/^Current Terrain:/).replace(/^Current Terrain:\s*/,'') || r.headline || '';
+      var primary = (node(/: Primary Domain/).split(':')[0] || '');
+      var today = (r.route && r.route.todayText) || node(/^Today:/).replace(/^Today:\s*/,'');
+      var week = (r.route && r.route.weekText) || node(/^This Week:/).replace(/^This Week:\s*/,'');
+      var scores = 'Physical ' + pr.physScore + '/10, Emotional ' + pr.emoScore + '/10, HPA/Stress ' + pr.hpaScore + '/10, Relational ' + pr.relScore + '/10, Spiritual ' + pr.faithScore + '/10, Systems ' + pr.sysScore + '/10';
+      var summary = {word:r.selahWord||'', terrain:terrain, primary:primary, today:today, week:week, scores:scores, closing:r.closingReflection||''};
+      var link = 'https://selahpractice.ca/selah-checkup.html#your-results=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(summary)))));
+      var auto = [
+        'Welcome to Selah, and thank you.',
+        '',
+        'You paused. That matters. Thank you for trusting Selah with an honest look at where you are. Whatever your terrain showed today, hear this first: you are not a score, and you are not behind. Your body has been carrying a story, and today you listened to it with care.',
+        '',
+        'YOUR SELAH WORD: ' + summary.word,
+        '',
+        'Your terrain: ' + terrain,
+        'Primary domain: ' + primary,
+        'Scores: ' + scores,
+        '',
+        'Today, gently: ' + today,
+        'This week: ' + week,
+        '',
+        'A word for you: ' + summary.closing,
+        '',
+        'OPEN YOUR ASSESSMENT AND SAVE YOUR PDF:',
+        link,
+        'Tap Save as PDF on that page to keep your personal summary. FormSubmit cannot attach a generated PDF, so your PDF is created from that link in your browser.',
+        '',
+        'Rest is not the reward for healing. It is part of how healing happens.',
+        '',
+        'With you in the pause,',
+        'Peniel Eshetu - Penny',
+        'Selah Practice - The science of being met. The God who heals.',
+        'hello@selahpractice.ca | selahpractice.ca',
+        '',
+        'Education and reflection only - not medical advice, diagnosis, or treatment.',
+        'You received this because you completed the Selah Check-Up. Reply unsubscribe and we will remove you.'
+      ].join('\n');
       fetch('https://formsubmit.co/ajax/hello@selahpractice.ca', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: userEmail, _subject: 'Selah Check-Up completed — new subscriber', source: 'Check-Up results gate', _captcha: 'false', _template: 'table' })
+        body: JSON.stringify({ email: userEmail, name: 'Selah Check-Up', message: auto, terrain: terrain, primary_domain: primary, selah_word: summary.word, today_step: today, week_step: week, scores: scores, results_link: link, _subject: 'Welcome to Selah - your Check-Up and Selah Word: ' + summary.word, _autoresponse: auto, source: 'Check-Up results gate', _captcha: 'false', _template: 'table' })
       });
     } catch (e) { /* never block the results on a network error */ }
 
@@ -2649,6 +2688,15 @@ document.getElementById('results').innerHTML = `
 
       <div class="flow-node root" style="margin-bottom:16px">${terrainLine}</div>
 
+      <div class="insight-card" style="border:2px solid var(--amber);background:var(--cream);text-align:center;padding:28px 20px">
+        <div class="insight-tag">Your Selah Word</div>
+        <div style="font-family:'Cormorant Garamond',serif; font-size:44px; font-style:italic; color:var(--deep); margin:10px 0;line-height:1.1">${r.selahWord}</div>
+        <div style="font-size:14px;color:var(--body)">Carry this word gently today. Your welcome email includes it with your PDF link.</div>
+      </div>
+      <div class="save-bar" style="display:flex">
+        <button class="save-btn primary" onclick="printResults()">Save my assessment as PDF</button>
+        <button class="save-btn" onclick="copyResults()">Copy to Clipboard</button>
+      </div>
       <div class="insight-card note">
         <div class="insight-tag">Primary Domain</div>
         <div class="insight-text"><strong>${primaryName}.</strong> ${r.primaryPattern}</div>
@@ -2683,11 +2731,6 @@ document.getElementById('results').innerHTML = `
       ${secondaryHTML}
 
       <hr class="divider">
-
-      <div class="insight-card" style="border-left-color: var(--blush); text-align:center">
-        <div class="insight-tag">Selah Word</div>
-        <div style="font-family:'Cormorant Garamond',serif; font-size:26px; font-style:italic; color:var(--deep); margin: 8px 0">${r.selahWord}</div>
-      </div>
 
       <div class="insight-card note" style="margin-top:14px">
         <div class="insight-tag">A Word for You</div>
@@ -2838,5 +2881,27 @@ document.getElementById('letterForm').addEventListener('submit', function(e){
 
 </script>
 
+<script>
+(function(){
+  if (location.hash.indexOf('#your-results=') !== 0) return;
+  try {
+    var d = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(location.hash.slice(14))))));
+    var esc = function(t){ var e=document.createElement('div'); e.textContent=t||''; return e.innerHTML; };
+    var sec = document.getElementById('checkup-section') || document.body;
+    var box = document.createElement('div');
+    box.id='your-results'; box.style.cssText='max-width:680px;margin:32px auto;padding:36px;background:#fffaf4;border:1px solid #e8cfc4;border-radius:24px;color:#4a2c2a;font-family:DM Sans,Arial,sans-serif;line-height:1.7';
+    box.innerHTML = '<p style="letter-spacing:.28em;font-size:11px;color:#b07d35">WELCOME BACK TO SELAH</p>'
+      + '<h2 style="font-family:Cormorant Garamond,Georgia,serif;font-size:34px;font-weight:500">Your Selah Check-Up</h2>'
+      + '<div style="background:#f6e3da;border-radius:16px;padding:24px;text-align:center;margin:20px 0"><div style="letter-spacing:.3em;font-size:10px;color:#8a4b57">YOUR SELAH WORD</div><div style="font-family:Cormorant Garamond,Georgia,serif;font-style:italic;font-size:44px">' + esc(d.word) + '</div><p>' + esc(d.terrain) + '</p></div>'
+      + '<p><strong>Primary domain:</strong> ' + esc(d.primary) + '</p><p><strong>Scores:</strong> ' + esc(d.scores) + '</p>'
+      + '<p><strong>Today, gently:</strong> ' + esc(d.today) + '</p><p><strong>This week:</strong> ' + esc(d.week) + '</p>'
+      + '<p style="font-family:Cormorant Garamond,Georgia,serif;font-style:italic;font-size:19px">' + esc(d.closing) + '</p>'
+      + '<button onclick="window.print()" style="background:#8a4b57;color:#fff;border:0;border-radius:999px;padding:15px 32px;letter-spacing:.15em;cursor:pointer">SAVE AS PDF</button>'
+      + '<p style="font-size:12px;color:#7d5a55">Education and reflection only - not medical advice. Selah Practice - hello@selahpractice.ca</p>';
+    sec.parentNode.insertBefore(box, sec);
+    setTimeout(function(){ box.scrollIntoView(); }, 300);
+  } catch(e) {}
+})();
+</script>
 </body>
 </html>
