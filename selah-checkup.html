@@ -2882,42 +2882,169 @@ document.getElementById('letterForm').addEventListener('submit', function(e){
 })();
 </script>
 <script>
-// Selah Check-Up autosave: answers survive leaving/refreshing (localStorage, this device only)
+// Selah Check-Up autosave + cross-device resume link.
+// Answers autosave on this device. A private resume link encodes answers
+// (gzip + base64url) in the URL #hash, so they are not sent to a server as
+// form fields. Anyone with the link can open the answers: treat it like a key.
 (function(){
   var KEY='selah-checkup-answers-v1';
   function fields(){ return Array.prototype.slice.call(document.querySelectorAll('#checkup-section input, #checkup-section select, #checkup-section textarea')); }
+  function collect(){
+    var data={savedAt:new Date().toISOString(), values:{}, checked:{}, section:(document.querySelector('#checkup-section .section.active')||{}).id||'s1'};
+    fields().forEach(function(el,i){
+      var k=el.id||(el.name+'|'+el.value+'|'+i);
+      if(el.type==='checkbox'||el.type==='radio') data.checked[k]=el.checked; else data.values[k]=el.value;
+    });
+    return data;
+  }
   function save(){
     try{
-      var data={savedAt:new Date().toISOString(), values:{}, checked:{}, section:(document.querySelector('#checkup-section .section.active')||{}).id||'s1'};
-      fields().forEach(function(el,i){
-        var k=el.id||(el.name+'|'+el.value+'|'+i);
-        if(el.type==='checkbox'||el.type==='radio') data.checked[k]=el.checked; else data.values[k]=el.value;
-      });
       var eg=document.getElementById('eg-email'); if(eg&&eg.value) localStorage.setItem('selah-checkup-email',eg.value);
-      localStorage.setItem(KEY,JSON.stringify(data));
+      localStorage.setItem(KEY,JSON.stringify(collect()));
     }catch(e){}
   }
-  window.selahCheckupSave=save;
-  window.selahCheckupClear=function(){ try{localStorage.removeItem(KEY);localStorage.removeItem('selah-checkup-result');localStorage.removeItem('selah-checkup-summary');}catch(e){} location.reload(); };
-  document.addEventListener('input',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
-  document.addEventListener('change',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
-  window.addEventListener('beforeunload',save);
-  document.addEventListener('DOMContentLoaded',function(){
-    var raw; try{raw=localStorage.getItem(KEY);}catch(e){}
-    if(!raw) return;
-    var data; try{data=JSON.parse(raw);}catch(e){return;}
-    var touched=Object.keys(data.checked||{}).some(function(k){return data.checked[k];})||Object.keys(data.values||{}).some(function(k){var v=data.values[k];return v&&v!=='5';});
+  function applyData(data){
     fields().forEach(function(el,i){
       var k=el.id||(el.name+'|'+el.value+'|'+i);
       if(el.type==='checkbox'||el.type==='radio'){ if(k in (data.checked||{})) el.checked=data.checked[k]; }
       else if(k in (data.values||{})){ el.value=data.values[k]; el.dispatchEvent(new Event('input',{bubbles:true})); }
     });
-    if(!touched && !localStorage.getItem('selah-checkup-result')) return;
+    if(data.section && window.showSection){ try{showSection(data.section);}catch(e){} }
+  }
+  window.selahCheckupSave=save;
+  window.selahCheckupClear=function(){ try{localStorage.removeItem(KEY);localStorage.removeItem('selah-checkup-result');localStorage.removeItem('selah-checkup-summary');}catch(e){} location.href=location.pathname; };
+
+  // --- compact sparse payload: only non-default answers, by field index ---
+  function sparsePayload(){
+    var a={};
+    fields().forEach(function(el,i){
+      if(el.type==='checkbox'||el.type==='radio'){ if(el.checked) a[i]=1; }
+      else if(el.value!=='' && el.value!==el.defaultValue) a[i]=el.value;
+    });
+    return {v:2, e:Date.now()+30*24*60*60*1000, s:(document.querySelector('#checkup-section .section.active')||{}).id||'s1', a:a};
+  }
+  function payloadToData(p){
+    var data={savedAt:new Date().toISOString(), values:{}, checked:{}, section:p.s||'s1'};
+    fields().forEach(function(el,i){
+      var k=el.id||(el.name+'|'+el.value+'|'+i);
+      if(el.type==='checkbox'||el.type==='radio') data.checked[k]=!!(p.a&&p.a[i]);
+      else data.values[k]=(p.a&&i in p.a)?p.a[i]:(el.defaultValue||'');
+    });
+    return data;
+  }
+  function b64url(bytes){ var bin=''; bytes.forEach(function(b){bin+=String.fromCharCode(b);}); return btoa(bin).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+  function unb64url(str){ str=str.replace(/-/g,'+').replace(/_/g,'/'); while(str.length%4)str+='='; var bin=atob(str), out=new Uint8Array(bin.length); for(var i=0;i<bin.length;i++)out[i]=bin.charCodeAt(i); return out; }
+  async function encodePayload(p){
+    var bytes=new TextEncoder().encode(JSON.stringify(p));
+    if(window.CompressionStream){
+      try{
+        var stream=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
+        var buf=new Uint8Array(await new Response(stream).arrayBuffer());
+        return 'g.'+b64url(buf);
+      }catch(e){}
+    }
+    return 'u.'+b64url(bytes);
+  }
+  async function decodePayload(str){
+    var kind=str.slice(0,2), bytes=unb64url(str.slice(2));
+    if(kind==='g.'&&window.DecompressionStream){
+      var stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+      bytes=new Uint8Array(await new Response(stream).arrayBuffer());
+    } else if(kind!=='u.') throw new Error('bad link');
+    return JSON.parse(new TextDecoder().decode(bytes));
+  }
+  async function resumeLink(){
+    save();
+    var code=await encodePayload(sparsePayload());
+    return location.origin+location.pathname+'#resume='+code;
+  }
+  window.selahResumeLink=resumeLink;
+  // exposed for roundtrip testing
+  window._selahResumeCodec={encode:encodePayload,decode:decodePayload,sparse:sparsePayload};
+
+  function status(msg){ var el=document.getElementById('selah-resume-status'); if(el) el.innerHTML=msg; }
+  async function copyLink(){
+    try{ var link=await resumeLink(); await navigator.clipboard.writeText(link);
+      status('Resume link copied. Paste it anywhere private, open it on any device within 30 days, and your answers will be here. <strong>Anyone with this link can see your answers, so do not share it.</strong>');
+    }catch(e){ status('Copy did not work on this browser. Use “Email me my resume link” instead.'); }
+  }
+  async function emailLink(ev){
+    ev.preventDefault();
+    var input=document.getElementById('selah-resume-email');
+    var email=input?input.value.trim():'';
+    if(!email||email.indexOf('@')<0){ status('Enter your email first, then tap Email me my resume link.'); return false; }
+    try{ localStorage.setItem('selah-checkup-email',email); }catch(e){}
+    var link=await resumeLink();
+    var auto=['Welcome back to Selah.','', 'Here is your private link to continue your Check-Up on any device:', link, '', 'It expires in 30 days. Anyone with this link can see your answers, so keep it private and do not forward it.', '', 'Rest is not the reward for healing. It is part of how healing happens.', 'With you in the pause, Peniel Eshetu - Selah Practice'].join('\n');
+    // Slim FormSubmit payload only (previous 500 was bloated duplicate fields).
+    // Answers travel encoded inside the link, not as plain health fields.
+    var f=document.getElementById('selah-resume-form');
+    var set=function(n,v){ var i=f.querySelector('[name="'+n+'"]'); if(!i){i=document.createElement('input');i.type='hidden';i.name=n;f.appendChild(i);} i.value=v; };
+    set('_subject','Your private Selah Check-Up resume link');
+    set('_autoresponse',auto);
+    set('_next',location.origin+location.pathname+'?resumeSent=1');
+    set('_template','table');
+    status('Sending your private resume link to <strong>'+email+'</strong>... A quick security check may appear, then you will return here. Your answers are also saved on this device.');
+    f.submit();
+    return false;
+  }
+
+  function injectPanel(){
+    if(document.getElementById('selah-cross-device')) return;
+    var anchor=document.getElementById('progressDots'); if(!anchor) return;
+    var panel=document.createElement('div');
+    panel.id='selah-cross-device';
+    panel.style.cssText='max-width:680px;margin:18px auto;padding:20px 22px;background:#fffaf4;border:1px solid #e8cfc4;border-radius:18px;color:#4a2c2a;font-family:DM Sans,Arial,sans-serif;line-height:1.55;text-align:left';
+    var savedEmail=''; try{savedEmail=localStorage.getItem('selah-checkup-email')||'';}catch(e){}
+    panel.innerHTML='<strong>Continue on another device</strong>'
+      +'<p style="margin:8px 0">Your answers auto-save on this device. To move to your laptop or another phone, copy a private resume link or email it to yourself. It works for 30 days, no account needed.</p>'
+      +'<p style="margin:8px 0;font-size:13px;color:#7d5a55">Private: anyone with the link can see your answers. Do not share or forward it.</p>'
+      +'<form id="selah-resume-form" method="POST" action="https://formsubmit.co/hello@selahpractice.ca" style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px">'
+      +'<input type="email" name="email" id="selah-resume-email" placeholder="your@email.com" value="'+savedEmail.replace(/"/g,'&quot;')+'" style="flex:1;min-width:210px;padding:12px 16px;border:1px solid #e8cfc4;border-radius:999px;font:inherit">'
+      +'<button type="submit" style="background:#8a4b57;color:#fff;border:0;border-radius:999px;padding:12px 20px;cursor:pointer">Save &amp; email me resume link</button>'
+      +'<button type="button" id="selah-copy-resume" style="background:transparent;color:#8a4b57;border:1px solid #8a4b57;border-radius:999px;padding:12px 20px;cursor:pointer">Copy resume link</button>'
+      +'</form><div id="selah-resume-status" role="status" style="margin-top:12px;font-size:14px"></div>';
+    anchor.parentNode.insertBefore(panel, anchor.nextSibling);
+    document.getElementById('selah-copy-resume').addEventListener('click',copyLink);
+    document.getElementById('selah-resume-form').addEventListener('submit',emailLink);
+    if(/[?&]resumeSent=1/.test(location.search)) status('Your private resume link was sent. Check your inbox (and spam), then open it on any device within 30 days.');
+  }
+
+  function showBanner(text){
+    var old=document.getElementById('selah-resume-banner'); if(old)old.remove();
     var banner=document.createElement('div');
     banner.id='selah-resume-banner';
     banner.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:620px;margin:auto;background:#fffaf4;border:1px solid #e8cfc4;border-radius:18px;padding:18px 20px;box-shadow:0 12px 40px rgba(74,44,42,.18);color:#4a2c2a;font-family:DM Sans,Arial,sans-serif;line-height:1.55';
-    banner.innerHTML='<strong>Welcome back.</strong> Your Check-Up answers were saved on this device'+(data.savedAt?' on '+new Date(data.savedAt).toLocaleString():'')+'. Nothing was lost.<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="openCheckup();document.getElementById(\'selah-resume-banner\').remove()" style="background:#8a4b57;color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer">Resume my Check-Up</button><button onclick="selahCheckupClear()" style="background:transparent;color:#8a4b57;border:1px solid #8a4b57;border-radius:999px;padding:11px 20px;cursor:pointer">Start fresh</button></div>';
+    banner.innerHTML=text+'<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="openCheckup();document.getElementById(\'selah-resume-banner\').remove()" style="background:#8a4b57;color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer">Resume my Check-Up</button><button onclick="selahCheckupClear()" style="background:transparent;color:#8a4b57;border:1px solid #8a4b57;border-radius:999px;padding:11px 20px;cursor:pointer">Start fresh</button></div>';
     document.body.appendChild(banner);
+  }
+
+  document.addEventListener('input',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
+  document.addEventListener('change',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('DOMContentLoaded',async function(){
+    injectPanel();
+    var m=location.hash.match(/#resume=([A-Za-z0-9._-]+)/);
+    if(m){
+      try{
+        var p=await decodePayload(m[1]);
+        if(p.e && Date.now()>p.e){ showBanner('<strong>This resume link has expired.</strong> Resume links last 30 days. Your answers on this device, if any, are still saved below.'); }
+        else{
+          var data=payloadToData(p); applyData(data);
+          try{localStorage.setItem(KEY,JSON.stringify(data));}catch(e){}
+          history.replaceState(null,'',location.pathname+location.search);
+          showBanner('<strong>Welcome back.</strong> Your Check-Up answers came with you to this device. Nothing was lost.');
+          return;
+        }
+      }catch(e){ showBanner('<strong>That resume link could not be opened.</strong> It may be incomplete. Copy the full link from your email and try again.'); return; }
+    }
+    var raw; try{raw=localStorage.getItem(KEY);}catch(e){}
+    if(!raw) return;
+    var data; try{data=JSON.parse(raw);}catch(e){return;}
+    var touched=Object.keys(data.checked||{}).some(function(k){return data.checked[k];})||Object.keys(data.values||{}).some(function(k){var v=data.values[k];return v&&v!=='5';});
+    applyData(data);
+    if(!touched && !localStorage.getItem('selah-checkup-result')) return;
+    showBanner('<strong>Welcome back.</strong> Your Check-Up answers were saved on this device'+(data.savedAt?' on '+new Date(data.savedAt).toLocaleString():'')+'. Nothing was lost.');
   });
 })();
 </script>
