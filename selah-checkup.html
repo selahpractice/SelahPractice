@@ -2528,7 +2528,8 @@ function closeCheckup() {
         '<input type="email" id="eg-email" class="eg-input" placeholder="your@email.com">',
         '<button class="eg-btn" onclick="unlockResults()">Receive My Results</button>',
         '</div>',
-        '<div class="eg-note">No spam. Ever. Unsubscribe any time. Your results are not stored.</div>',
+        '<div id="eg-status" role="status" style="margin-top:14px;font-size:14px;line-height:1.6"></div>',
+        '<div class="eg-note">No spam. Ever. Unsubscribe any time. Your answers auto-save on this device so you can leave and come back.</div>',
         '</div>'
       ].join('');
     }, 800);
@@ -2595,12 +2596,19 @@ function closeCheckup() {
         'Education and reflection only - not medical advice, diagnosis, or treatment.',
         'You received this because you completed the Selah Check-Up. Reply unsubscribe and we will remove you.'
       ].join('\n');
-      fetch('https://formsubmit.co/ajax/hello@selahpractice.ca', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify({ email: userEmail, name: 'Selah Check-Up', message: auto, terrain: terrain, primary_domain: primary, selah_word: summary.word, today_step: today, week_step: week, scores: scores, results_link: link, _subject: 'Welcome to Selah - your Check-Up and Selah Word: ' + summary.word, _autoresponse: auto, source: 'Check-Up results gate', _captcha: 'false', _template: 'table' })
-      });
-    } catch (e) { /* never block the results on a network error */ }
+      // FormSubmit docs: _autoresponse does NOT work with AJAX or _captcha=false.
+      // Direct form POST with captcha enabled is required for the welcome email.
+      try{ localStorage.setItem('selah-checkup-email', userEmail); localStorage.setItem('selah-checkup-summary', JSON.stringify(summary)); if(window._pendingResult) localStorage.setItem('selah-checkup-result', JSON.stringify(window._pendingResult)); }catch(e){}
+      var status=document.getElementById('eg-status');
+      if(status) status.innerHTML='Sending your welcome email to <strong>'+userEmail+'</strong>... FormSubmit will show a quick security check, then bring you back to your results. Your answers are saved on this device.';
+      var f=document.createElement('form');
+      f.method='POST'; f.action='https://formsubmit.co/hello@selahpractice.ca'; f.style.display='none';
+      var fields={email:userEmail,name:'Selah Check-Up',message:auto,terrain:terrain,primary_domain:primary,selah_word:summary.word,today_step:today,week_step:week,scores:scores,results_link:link,_subject:'Welcome to Selah - your Check-Up and Selah Word: '+summary.word,_autoresponse:auto,_next:link,_template:'table',source:'Check-Up results gate'};
+      Object.keys(fields).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];f.appendChild(i);});
+      document.body.appendChild(f);
+      setTimeout(function(){ f.submit(); }, 900);
+      return;
+    } catch (e) { var st=document.getElementById('eg-status'); if(st) st.innerHTML='That did not send. Your answers are saved here. Please try again, or email <a href="mailto:hello@selahpractice.ca?subject=My%20Selah%20Check-Up">hello@selahpractice.ca</a> and we will send your results.'; return; }
 
     // Show loading then render
     document.getElementById('results').innerHTML = '<div class="loading">Preparing your protocol...</div>';
@@ -2901,6 +2909,46 @@ document.getElementById('letterForm').addEventListener('submit', function(e){
     sec.parentNode.insertBefore(box, sec);
     setTimeout(function(){ box.scrollIntoView(); }, 300);
   } catch(e) {}
+})();
+</script>
+<script>
+// Selah Check-Up autosave: answers survive leaving/refreshing (localStorage, this device only)
+(function(){
+  var KEY='selah-checkup-answers-v1';
+  function fields(){ return Array.prototype.slice.call(document.querySelectorAll('#checkup-section input, #checkup-section select, #checkup-section textarea')); }
+  function save(){
+    try{
+      var data={savedAt:new Date().toISOString(), values:{}, checked:{}, section:(document.querySelector('#checkup-section .section.active')||{}).id||'s1'};
+      fields().forEach(function(el,i){
+        var k=el.id||(el.name+'|'+el.value+'|'+i);
+        if(el.type==='checkbox'||el.type==='radio') data.checked[k]=el.checked; else data.values[k]=el.value;
+      });
+      var eg=document.getElementById('eg-email'); if(eg&&eg.value) localStorage.setItem('selah-checkup-email',eg.value);
+      localStorage.setItem(KEY,JSON.stringify(data));
+    }catch(e){}
+  }
+  window.selahCheckupSave=save;
+  window.selahCheckupClear=function(){ try{localStorage.removeItem(KEY);localStorage.removeItem('selah-checkup-result');localStorage.removeItem('selah-checkup-summary');}catch(e){} location.reload(); };
+  document.addEventListener('input',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
+  document.addEventListener('change',function(e){ if(e.target.closest&&e.target.closest('#checkup-section')) save(); },true);
+  window.addEventListener('beforeunload',save);
+  document.addEventListener('DOMContentLoaded',function(){
+    var raw; try{raw=localStorage.getItem(KEY);}catch(e){}
+    if(!raw) return;
+    var data; try{data=JSON.parse(raw);}catch(e){return;}
+    var touched=Object.keys(data.checked||{}).some(function(k){return data.checked[k];})||Object.keys(data.values||{}).some(function(k){var v=data.values[k];return v&&v!=='5';});
+    fields().forEach(function(el,i){
+      var k=el.id||(el.name+'|'+el.value+'|'+i);
+      if(el.type==='checkbox'||el.type==='radio'){ if(k in (data.checked||{})) el.checked=data.checked[k]; }
+      else if(k in (data.values||{})){ el.value=data.values[k]; el.dispatchEvent(new Event('input',{bubbles:true})); }
+    });
+    if(!touched && !localStorage.getItem('selah-checkup-result')) return;
+    var banner=document.createElement('div');
+    banner.id='selah-resume-banner';
+    banner.style.cssText='position:fixed;left:16px;right:16px;bottom:16px;z-index:9999;max-width:620px;margin:auto;background:#fffaf4;border:1px solid #e8cfc4;border-radius:18px;padding:18px 20px;box-shadow:0 12px 40px rgba(74,44,42,.18);color:#4a2c2a;font-family:DM Sans,Arial,sans-serif;line-height:1.55';
+    banner.innerHTML='<strong>Welcome back.</strong> Your Check-Up answers were saved on this device'+(data.savedAt?' on '+new Date(data.savedAt).toLocaleString():'')+'. Nothing was lost.<div style="margin-top:12px;display:flex;gap:10px;flex-wrap:wrap"><button onclick="openCheckup();document.getElementById(\'selah-resume-banner\').remove()" style="background:#8a4b57;color:#fff;border:0;border-radius:999px;padding:11px 20px;cursor:pointer">Resume my Check-Up</button><button onclick="selahCheckupClear()" style="background:transparent;color:#8a4b57;border:1px solid #8a4b57;border-radius:999px;padding:11px 20px;cursor:pointer">Start fresh</button></div>';
+    document.body.appendChild(banner);
+  });
 })();
 </script>
 </body>
