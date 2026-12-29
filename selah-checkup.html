@@ -2524,10 +2524,13 @@ function closeCheckup() {
         '<div class="eg-icon">*</div>',
         '<div class="eg-title">Your assessment is ready.</div>',
         '<div class="eg-sub">Enter your email and we will send a welcome note with your Selah Word, terrain, gentle next steps, and a link to open and save your assessment as a PDF.</div>',
+        '<form id="eg-form" method="POST" action="https://formsubmit.co/hello@selahpractice.ca">',
         '<div class="eg-form">',
-        '<input type="email" id="eg-email" class="eg-input" placeholder="your@email.com">',
-        '<button class="eg-btn" onclick="unlockResults()">Receive My Results</button>',
+        '<input type="email" name="email" id="eg-email" class="eg-input" placeholder="your@email.com" required>',
+        '<button type="submit" class="eg-btn">Receive My Results</button>',
         '</div>',
+        '<div id="eg-hidden"></div>',
+        '</form>',
         '<div id="eg-status" role="status" style="margin-top:14px;font-size:14px;line-height:1.6"></div>',
         '<div class="eg-note">No spam. Ever. Unsubscribe any time. Your answers auto-save on this device so you can leave and come back.</div>',
         '</div>'
@@ -2535,10 +2538,8 @@ function closeCheckup() {
     }, 800);
   }
 
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Enter' && document.getElementById('eg-email')) {
-      unlockResults();
-    }
+  document.addEventListener('submit', function(e){
+    if(e.target && e.target.id==='eg-form'){ if(!unlockResults(e.target)) e.preventDefault(); }
   });
 
   function skipGate() {
@@ -2546,12 +2547,12 @@ function closeCheckup() {
     if (p) renderResults(p.result, p.data, p.physScore, p.emoScore, p.hpaScore, p.relScore, p.faithScore, p.sysScore);
   }
 
-  function unlockResults() {
+  function unlockResults(form) {
     var email = document.getElementById('eg-email');
     if (!email || !email.value || !email.value.includes('@')) {
       email.style.borderColor = 'var(--rust)';
       email.placeholder = 'Please enter a valid email';
-      return;
+      return false;
     }
     var userEmail = email.value.trim();
     window._checkupEmail = userEmail;
@@ -2565,50 +2566,19 @@ function closeCheckup() {
       var week = (r.route && r.route.weekText) || node(/^This Week:/).replace(/^This Week:\s*/,'');
       var scores = 'Physical ' + pr.physScore + '/10, Emotional ' + pr.emoScore + '/10, HPA/Stress ' + pr.hpaScore + '/10, Relational ' + pr.relScore + '/10, Spiritual ' + pr.faithScore + '/10, Systems ' + pr.sysScore + '/10';
       var summary = {word:r.selahWord||'', terrain:terrain, primary:primary, today:today, week:week, scores:scores, closing:r.closingReflection||''};
-      var link = 'https://selahpractice.ca/selah-checkup.html#your-results=' + encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(summary)))));
-      var auto = [
-        'Welcome to Selah, and thank you.',
-        '',
-        'You paused. That matters. Thank you for trusting Selah with an honest look at where you are. Whatever your terrain showed today, hear this first: you are not a score, and you are not behind. Your body has been carrying a story, and today you listened to it with care.',
-        '',
-        'YOUR SELAH WORD: ' + summary.word,
-        '',
-        'Your terrain: ' + terrain,
-        'Primary domain: ' + primary,
-        'Scores: ' + scores,
-        '',
-        'Today, gently: ' + today,
-        'This week: ' + week,
-        '',
-        'A word for you: ' + summary.closing,
-        '',
-        'OPEN YOUR ASSESSMENT AND SAVE YOUR PDF:',
-        link,
-        'Tap Save as PDF on that page to keep your personal summary. FormSubmit cannot attach a generated PDF, so your PDF is created from that link in your browser.',
-        '',
-        'Rest is not the reward for healing. It is part of how healing happens.',
-        '',
-        'With you in the pause,',
-        'Peniel Eshetu - Penny',
-        'Selah Practice - The science of being met. The God who heals.',
-        'hello@selahpractice.ca | selahpractice.ca',
-        '',
-        'Education and reflection only - not medical advice, diagnosis, or treatment.',
-        'You received this because you completed the Selah Check-Up. Reply unsubscribe and we will remove you.'
-      ].join('\n');
+      var link = 'https://selahpractice.ca/selah-checkup.html?sent=1#your-results';
+      var auto = ['Welcome to Selah, and thank you for pausing honestly. You are not a score, and you are not behind.','','YOUR SELAH WORD: '+summary.word,'Terrain: '+terrain,'Today, gently: '+today,'This week: '+week,'','Open your assessment and save your PDF: '+link,'','Rest is not the reward for healing. It is part of how healing happens.','With you in the pause, Peniel Eshetu - Selah Practice','hello@selahpractice.ca | selahpractice.ca','Education only, not medical advice. Reply unsubscribe to be removed.'].join('\n');
       // FormSubmit docs: _autoresponse does NOT work with AJAX or _captcha=false.
       // Direct form POST with captcha enabled is required for the welcome email.
       try{ localStorage.setItem('selah-checkup-email', userEmail); localStorage.setItem('selah-checkup-summary', JSON.stringify(summary)); if(window._pendingResult) localStorage.setItem('selah-checkup-result', JSON.stringify(window._pendingResult)); }catch(e){}
       var status=document.getElementById('eg-status');
       if(status) status.innerHTML='Sending your welcome email to <strong>'+userEmail+'</strong>... FormSubmit will show a quick security check, then bring you back to your results. Your answers are saved on this device.';
-      var f=document.createElement('form');
-      f.method='POST'; f.action='https://formsubmit.co/hello@selahpractice.ca'; f.style.display='none';
-      var fields={email:userEmail,name:'Selah Check-Up',message:auto,terrain:terrain,primary_domain:primary,selah_word:summary.word,today_step:today,week_step:week,scores:scores,results_link:link,_subject:'Welcome to Selah - your Check-Up and Selah Word: '+summary.word,_autoresponse:auto,_next:link,_template:'table',source:'Check-Up results gate'};
-      Object.keys(fields).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];f.appendChild(i);});
-      document.body.appendChild(f);
-      setTimeout(function(){ f.submit(); }, 900);
-      return;
-    } catch (e) { var st=document.getElementById('eg-status'); if(st) st.innerHTML='That did not send. Your answers are saved here. Please try again, or email <a href="mailto:hello@selahpractice.ca?subject=My%20Selah%20Check-Up">hello@selahpractice.ca</a> and we will send your results.'; return; }
+      var f=form || document.getElementById('eg-form');
+      var holder=document.getElementById('eg-hidden'); if(holder) holder.innerHTML='';
+      var fields={name:'Selah Check-Up',terrain:terrain,primary_domain:primary,selah_word:summary.word,today_step:today,week_step:week,_subject:'Welcome to Selah - your Check-Up and Selah Word: '+summary.word,_autoresponse:auto,_next:link,_template:'table'};
+      Object.keys(fields).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];(holder||f).appendChild(i);});
+      return true; // native visible-form POST to FormSubmit; no setTimeout, no display:none form
+    } catch (e) { var st=document.getElementById('eg-status'); if(st) st.innerHTML='That did not send. Your answers are saved here. Please try again, or email <a href="mailto:hello@selahpractice.ca?subject=My%20Selah%20Check-Up">hello@selahpractice.ca</a> and we will send your results.'; return false; }
 
     // Show loading then render
     document.getElementById('results').innerHTML = '<div class="loading">Preparing your protocol...</div>';
