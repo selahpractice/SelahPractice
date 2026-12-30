@@ -2539,7 +2539,7 @@ function closeCheckup() {
   }
 
   document.addEventListener('submit', function(e){
-    if(e.target && e.target.id==='eg-form'){ if(!unlockResults(e.target)) e.preventDefault(); }
+    if(e.target && e.target.id==='eg-form'){ e.preventDefault(); unlockResults(e.target); }
   });
 
   function skipGate() {
@@ -2567,17 +2567,35 @@ function closeCheckup() {
       var scores = 'Physical ' + pr.physScore + '/10, Emotional ' + pr.emoScore + '/10, HPA/Stress ' + pr.hpaScore + '/10, Relational ' + pr.relScore + '/10, Spiritual ' + pr.faithScore + '/10, Systems ' + pr.sysScore + '/10';
       var summary = {word:r.selahWord||'', terrain:terrain, primary:primary, today:today, week:week, scores:scores, closing:r.closingReflection||''};
       var link = 'https://selahpractice.ca/selah-checkup.html?sent=1#your-results';
-      var auto = ['Welcome to Selah, and thank you for pausing honestly. You are not a score, and you are not behind.','','YOUR SELAH WORD: '+summary.word,'Terrain: '+terrain,'Today, gently: '+today,'This week: '+week,'','Open your assessment and save your PDF: '+link,'','Rest is not the reward for healing. It is part of how healing happens.','With you in the pause, Peniel Eshetu - Selah Practice','hello@selahpractice.ca | selahpractice.ca','Education only, not medical advice. Reply unsubscribe to be removed.'].join('\n');
-      // FormSubmit docs: _autoresponse does NOT work with AJAX or _captcha=false.
-      // Direct form POST with captcha enabled is required for the welcome email.
       try{ localStorage.setItem('selah-checkup-email', userEmail); localStorage.setItem('selah-checkup-summary', JSON.stringify(summary)); if(window._pendingResult) localStorage.setItem('selah-checkup-result', JSON.stringify(window._pendingResult)); }catch(e){}
       var status=document.getElementById('eg-status');
-      if(status) status.innerHTML='Sending your welcome email to <strong>'+userEmail+'</strong>... FormSubmit will show a quick security check, then bring you back to your results. Your answers are saved on this device.';
-      var f=form || document.getElementById('eg-form');
-      var holder=document.getElementById('eg-hidden'); if(holder) holder.innerHTML='';
-      var fields={name:'Selah Check-Up',terrain:terrain,primary_domain:primary,selah_word:summary.word,today_step:today,week_step:week,_subject:'Welcome to Selah - your Check-Up and Selah Word: '+summary.word,_autoresponse:auto,_next:link,_template:'table'};
-      Object.keys(fields).forEach(function(k){var i=document.createElement('input');i.type='hidden';i.name=k;i.value=fields[k];(holder||f).appendChild(i);});
-      return true; // native visible-form POST to FormSubmit; no setTimeout, no display:none form
+      if(status) status.innerHTML='Sending your welcome email to <strong>'+userEmail+'</strong>...';
+      var sendMail = async function(){
+        var resultsLink = link;
+        try{ if(window.selahResumeLink) resultsLink = await window.selahResumeLink(); }catch(e){}
+        var fd = new FormData();
+        fd.append('fields[email]', userEmail);
+        fd.append('fields[selah_word]', summary.word);
+        fd.append('fields[terrain]', terrain);
+        fd.append('fields[primary_domain]', primary);
+        fd.append('fields[today_step]', today);
+        fd.append('fields[week_step]', week);
+        fd.append('fields[results_link]', resultsLink);
+        fd.append('ml-submit','1'); fd.append('anticsrf','true');
+        await fetch('https://assets.mailerlite.com/jsonp/2820108/forms/208245569443857926/subscribe', {method:'POST', body:fd, mode:'no-cors'});
+        // Owner copy only, no autoresponse/captcha page for completer.
+        var od = new FormData();
+        od.append('email', userEmail); od.append('name','Selah Check-Up');
+        od.append('terrain',terrain); od.append('primary_domain',primary);
+        od.append('selah_word',summary.word); od.append('today_step',today); od.append('week_step',week);
+        od.append('_subject','Selah Check-Up completed: '+summary.word); od.append('_captcha','false'); od.append('_template','table');
+        fetch('https://formsubmit.co/ajax/hello@selahpractice.ca', {method:'POST', body:od, headers:{'Accept':'application/json'}}).catch(function(){});
+        if(status) status.innerHTML='Sent. Your welcome email is on its way to <strong>'+userEmail+'</strong> from Selah Practice. Check spam if you do not see it.';
+        var p = window._pendingResult;
+        if (p) setTimeout(function(){ renderResults(p.result, p.data, p.physScore, p.emoScore, p.hpaScore, p.relScore, p.faithScore, p.sysScore); }, 900);
+      };
+      sendMail();
+      return false;
     } catch (e) { var st=document.getElementById('eg-status'); if(st) st.innerHTML='That did not send. Your answers are saved here. Please try again, or email <a href="mailto:hello@selahpractice.ca?subject=My%20Selah%20Check-Up">hello@selahpractice.ca</a> and we will send your results.'; return false; }
 
     // Show loading then render
